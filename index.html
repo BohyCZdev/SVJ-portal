@@ -1,352 +1,86 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang='cs'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SVJ - Portál vlastníků</title>
-
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta name='theme-color' content='#0f4c81'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<title>SVJ 1233 / 1234</title>
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
-body{
-    background:#f4f6f9;
-    color:#333;
-}
-
-header{
-    background:#0f4c81;
-    color:white;
-    padding:20px;
-    text-align:center;
-}
-
-header h1{
-    margin-bottom:8px;
-}
-
-nav{
-    background:#08345a;
-    padding:10px;
-    text-align:center;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-}
-
-.container{
-    width:95%;
-    max-width:1200px;
-    margin:20px auto;
-}
-
-.card{
-    background:white;
-    border-radius:10px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.1);
-    padding:20px;
-    margin-bottom:20px;
-}
-
-h2{
-    margin-bottom:15px;
-    color:#0f4c81;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:15px;
-}
-
-.stat{
-    background:#eef5fc;
-    padding:20px;
-    border-radius:8px;
-    text-align:center;
-}
-
-.stat h3{
-    font-size:2rem;
-    color:#0f4c81;
-}
-
-label{
-    display:block;
-    margin-top:10px;
-    margin-bottom:5px;
-}
-
-input,
-select,
-textarea{
-    width:100%;
-    padding:10px;
-    border:1px solid #ccc;
-    border-radius:6px;
-}
-
-button{
-    margin-top:15px;
-    background:#0f4c81;
-    color:white;
-    border:none;
-    padding:12px 18px;
-    border-radius:6px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#125f9e;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-table th,
-table td{
-    padding:10px;
-    border-bottom:1px solid #ddd;
-}
-
-.status-new{
-    color:#d35400;
-    font-weight:bold;
-}
-
-.status-progress{
-    color:#2980b9;
-    font-weight:bold;
-}
-
-.status-done{
-    color:#27ae60;
-    font-weight:bold;
-}
-
-.document{
-    padding:10px;
-    background:#eef5fc;
-    margin-bottom:8px;
-    border-radius:6px;
-}
-
-.poll-option{
-    margin:8px 0;
-}
-
-footer{
-    text-align:center;
-    padding:20px;
-    color:#666;
-}
-
-.success{
-    background:#d4edda;
-    color:#155724;
-    padding:10px;
-    border-radius:6px;
-    margin-top:15px;
-    display:none;
-}
-
+:root{--bg:#f4f7fb;--card:#fff;--text:#222;--primary:#0f4c81}
+body.dark{--bg:#121212;--card:#1e1e1e;--text:#eee}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding-bottom:90px}
+header{background:linear-gradient(135deg,#0f4c81,#155fa0);color:#fff;padding:20px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:var(--card);padding:18px;border-radius:16px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{text-align:center;background:#eef5fc;padding:15px;border-radius:12px}
+input,select,textarea,button{width:100%;padding:12px;margin-top:6px;border-radius:10px}
+button{background:var(--primary);color:#fff;border:none;font-weight:bold}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ccc}
+.bottom-nav a{text-decoration:none;color:#0f4c81;font-weight:bold;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-    <h1>SVJ Naše Adresa</h1>
-    <p>24 bytových jednotek | 2 vchody | Portál vlastníků</p>
+<h1>🏢 SVJ 1233 / 1234</h1>
+<p>24 bytů • 2 vchody • Portál vlastníků</p>
 </header>
-
-<nav>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#zavady">Závady</a>
-    <a href="#dokumenty">Dokumenty</a>
-    <a href="#ankety">Ankety</a>
-</nav>
-
-<div class="container">
-
-<section id="dashboard" class="card">
-
-    <h2>Dashboard</h2>
-
-    <div class="stats">
-
-        <div class="stat">
-            <h3>24</h3>
-            <p>Bytů</p>
-        </div>
-
-        <div class="stat">
-            <h3>2</h3>
-            <p>Vchody</p>
-        </div>
-
-        <div class="stat">
-            <h3>3</h3>
-            <p>Aktivní závady</p>
-        </div>
-
-        <div class="stat">
-            <h3>1</h3>
-            <p>Otevřená anketa</p>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="card">
-
-    <h2>Aktuality</h2>
-
-    <ul>
-        <li>✅ Revize výtahu - 15.12.2026</li>
-        <li>✅ Kontrola hasicích přístrojů - 18.12.2026</li>
-        <li>✅ Shromáždění SVJ - 20.01.2027</li>
-    </ul>
-
-</section>
-
-<section id="zavady" class="card">
-
-    <h2>Nahlášení závady</h2>
-
-    <form id="faultForm">
-
-        <label>Byt</label>
-
-        <select required>
-            <option>A01</option>
-            <option>A02</option>
-            <option>A03</option>
-            <option>B01</option>
-            <option>B02</option>
-            <option>B03</option>
-        </select>
-
-        <label>Kategorie</label>
-
-        <select required>
-            <option>Elektro</option>
-            <option>Voda</option>
-            <option>Výtah</option>
-            <option>Společné prostory</option>
-            <option>Ostatní</option>
-        </select>
-
-        <label>Popis</label>
-
-        <textarea rows="4" required></textarea>
-
-        <button type="submit">Odeslat závadu</button>
-
-        <div class="success" id="successMsg">
-            Závada byla úspěšně zaevidována.
-        </div>
-
-    </form>
-
-</section>
-
-<section class="card">
-
-    <h2>Přehled závad</h2>
-
-    <table>
-
-        <tr>
-            <th>ID</th>
-            <th>Popis</th>
-            <th>Stav</th>
-        </tr>
-
-        <tr>
-            <td>#2026-001</td>
-            <td>Nesvítí světlo ve sklepě</td>
-            <td class="status-progress">V řešení</td>
-        </tr>
-
-        <tr>
-            <td>#2026-002</td>
-            <td>Porucha výtahu</td>
-            <td class="status-new">Nová</td>
-        </tr>
-
-        <tr>
-            <td>#2026-003</td>
-            <td>Zatékání ve vchodu B</td>
-            <td class="status-done">Hotovo</td>
-        </tr>
-
-    </table>
-
-</section>
-
-<section id="dokumenty" class="card">
-
-    <h2>Dokumenty</h2>
-
-    <div class="document">📄 Stanovy SVJ</div>
-    <div class="document">📄 Domovní řád</div>
-    <div class="document">📄 Zápis ze shromáždění</div>
-    <div class="document">📄 Rozpočet SVJ</div>
-
-</section>
-
-<section id="ankety" class="card">
-
-    <h2>Anketa</h2>
-
-    <p><strong>Jakou barvu zvolit pro výmalbu společných prostor?</strong></p>
-
-    <div class="poll-option">
-        <input type="radio" name="barva"> Bílá
-    </div>
-
-    <div class="poll-option">
-        <input type="radio" name="barva"> Světle šedá
-    </div>
-
-    <div class="poll-option">
-        <input type="radio" name="barva"> Béžová
-    </div>
-
-    <button onclick="vote()">Hlasovat</button>
-
-</section>
-
+<div class='container'>
+<div class='card'>
+<h2>Přihlášení vlastníků (prototyp)</h2>
+<input placeholder='Uživatel (A01 až B12)'>
+<input type='password' placeholder='Heslo'>
+<button>Přihlásit</button>
 </div>
-
-<footer>
-    SVJ Portál • Prototype v1.0
-</footer>
-
+<div class='card'>
+<h2>Dashboard</h2>
+<div class='stats'>
+<div class='stat'><h3>24</h3>Bytů</div>
+<div class='stat'><h3>2</h3>Vchody</div>
+<div class='stat'><h3>3</h3>Závady</div>
+<div class='stat'><h3>1</h3>Anketa</div>
+</div>
+</div>
+<div class='card'>
+<h2>Nahlášení závady</h2>
+<select><option>A01</option><option>A12</option><option>B01</option><option>B12</option></select>
+<textarea placeholder='Popis závady'></textarea>
+<label>📷 Fotografie závady</label>
+<input type='file' accept='image/*'>
+<p><small>Připraveno pro ukládání do Supabase databáze.</small></p>
+<button>Odeslat závadu</button>
+</div>
+<div class='card'>
+<h2>Administrace výboru</h2>
+<ul>
+<li>Správa aktualit</li>
+<li>Správa dokumentů</li>
+<li>Správa anket</li>
+<li>Přehled závad</li>
+</ul>
+</div>
+<div class='card'>
+<h2>🤖 AI Asistent SVJ</h2>
+<input placeholder='Zeptej se na stanovy nebo zápisy'>
+<button>Odeslat dotaz</button>
+<p><small>Připraveno pro budoucí propojení s AI.</small></p>
+</div>
+<div class='card'>
+<h2>Nastavení</h2>
+<button onclick='toggleDark()'>🌙 Přepnout tmavý režim</button>
+<button onclick='installApp()'>📱 Instalovat aplikaci</button>
+</div>
+</div>
+<nav class='bottom-nav'>
+<a href='#'>🏠 Domů</a>
+<a href='#'>🔧 Závady</a>
+<a href='#'>📄 Dokumenty</a>
+<a href='#'>🗳 Ankety</a>
+</nav>
 <script>
-
-document.getElementById('faultForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    document.getElementById('successMsg').style.display='block';
-});
-
-function vote(){
-    alert('Děkujeme za hlasování.');
-}
-
+function toggleDark(){document.body.classList.toggle('dark');}
+function installApp(){alert('PWA instalace bude aktivována v další verzi.');}
 </script>
-
 </body>
 </html>
