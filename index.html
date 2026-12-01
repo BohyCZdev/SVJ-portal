@@ -1,52 +1,135 @@
 <!DOCTYPE html>
-<html lang='cs'>
+<html lang="cs">
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6f7479">
 <title>SVJ 1233 / 1234</title>
 <style>
-:root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff}
-body.dark{--light:#1f2225;--card:#2c3034;color:#eee}
-*{box-sizing:border-box;font-family:Segoe UI,sans-serif}
-body{margin:0;background:var(--light);padding-bottom:85px;transition:.3s}
-.header-top{background:#6f7479;color:#fff;padding:18px 20px;display:flex;justify-content:space-between}
+:root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
+body.dark{--light:#1f2225;--card:#2c3034;--text:#f2f2f2;--muted:#c9c9c9;--border:#4a4e52}
+*{box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif}
+html{scroll-behavior:smooth} body{margin:0;background:var(--light);color:var(--text);padding-bottom:85px;transition:.3s}
+.header-top{background:#6f7479;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.header-top h1{margin:0;font-size:clamp(1.25rem,4vw,1.8rem)} .header-top p{margin:5px 0 0}
+.auth-button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);white-space:nowrap;cursor:pointer}
 .hero{height:300px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('dum.png') center/cover no-repeat;display:flex;align-items:end;justify-content:center}
-.hero span{background:rgba(216,137,103,.92);color:#fff;padding:10px 18px;border-radius:12px;margin-bottom:20px}
-.container{max-width:1200px;margin:auto;padding:18px}
-.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.dashboard,.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.metric,.tile{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(135deg,#faf2ee,#fff)}
-.tile{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-weight:700}
-.doc{padding:10px;background:#faf2ee;border-radius:10px;margin:8px 0}
-.nav{position:sticky;top:0;background:#fff;padding:10px;display:flex;gap:15px;justify-content:center;border-bottom:1px solid #ddd}
-.nav a{text-decoration:none;color:#666;font-weight:600}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 0}
-canvas{max-width:100%}
-button{background:var(--orange);color:white;border:none;padding:10px 14px;border-radius:8px}
+.hero span{background:rgba(216,137,103,.94);color:#fff;padding:10px 18px;border-radius:12px;margin:0 12px 20px;text-align:center;font-weight:700}
+.container{max-width:1200px;margin:auto;padding:18px}.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.dashboard,.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.metric,.tile{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(135deg,#faf2ee,#fff);color:#333}.tile{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-weight:700;text-decoration:none}
+.doc{display:block;padding:12px;background:#faf2ee;color:#333;border-radius:10px;margin:8px 0;text-decoration:none}.nav{position:sticky;top:0;z-index:5;background:var(--card);padding:10px;display:flex;gap:15px;justify-content:center;border-bottom:1px solid var(--border);overflow:auto}.nav a{text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap;cursor:pointer}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0}.bottom-nav a{text-decoration:none;color:var(--muted);text-align:center;font-size:.86rem}
+button{background:var(--orange);color:white;border:none;padding:11px 15px;border-radius:9px;cursor:pointer;font-weight:700}button:disabled{opacity:.55;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:1rem}textarea{min-height:90px;resize:vertical}.form-grid{display:grid;gap:12px}.status{display:none;margin-top:12px;padding:11px;border-radius:10px}.status.ok{display:block;background:#e8f5e9;color:#1b5e20}.status.bad{display:block;background:#ffebee;color:#8e1711}.fault-list{display:grid;gap:10px}.fault{padding:14px;border:1px solid var(--border);border-left:5px solid var(--orange);border-radius:12px}.fault-head{display:flex;justify-content:space-between;gap:10px}.badge{background:#faf2ee;color:#7a4b38;padding:4px 8px;border-radius:999px;font-size:.85rem}.muted{color:var(--muted);font-size:.9rem}.hidden{display:none!important}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(420px,100%);background:var(--card);border-radius:18px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.3)}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:transparent;color:var(--text);font-size:1.4rem;padding:4px 8px}.user-panel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.logout{background:#555}
+@media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}}
 </style>
 </head>
 <body>
-<div class='header-top'><div><h1 style='margin:0'>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div><div>👤 Přihlášení</div></div>
-<div class='hero'><span>Vítejte v portálu SVJ 1233 / 1234</span></div>
-<div class='nav'><a>Dashboard</a><a>Dokumenty</a><a>Výbor</a><a>Revize</a><a onclick='toggleDark()'>🌙 Režim</a></div>
-<div class='container'>
-<h3>Dashboard</h3>
-<div class='dashboard'>
-<div class='card metric'><h2>24</h2>Bytů</div>
-<div class='card metric'><h2>2</h2>Vchody</div>
-<div class='card metric'><h2>3</h2>Aktivní závady</div>
-<div class='card metric'><h2>1</h2>Anketa</div>
-</div>
-<div class='card'><h3>Dlaždice Microsoft 365 styl</h3><div class='tiles'><div class='tile'>🔧 Závady</div><div class='tile'>📄 Dokumenty</div><div class='tile'>🗳 Ankety</div><div class='tile'>🤖 AI Asistent</div></div></div>
-<div class='card'><h3>Nahlášení závady</h3><select><option>A01</option><option>A12</option><option>B01</option><option>B12</option></select><br><br><textarea style='width:100%;height:80px' placeholder='Popis závady'></textarea><br><br><input type='file'><br><br><button>Odeslat závadu</button></div>
-<div class='card'><h3>📄 Dokumenty</h3><div class='doc'>Stanovy SVJ</div><div class='doc'>Domovní řád</div><div class='doc'>Zápisy ze schůzí</div><div class='doc'>Rozpočet SVJ</div></div>
-<div class='card'><h3>📈 Fond oprav</h3><svg width='100%' height='180'><polyline fill='none' stroke='#d88967' stroke-width='4' points='20,140 90,120 160,100 230,80 300,60'/></svg></div>
-<div class='card'><h3>📅 Kalendář revizí</h3><ul><li>Výtah - 15.12.2026</li><li>Hasicí přístroje - 18.12.2026</li><li>Elektro - 10.01.2027</li></ul></div>
-<div class='card'><h3>⚙️ Sekce výboru</h3><ul><li>Správa závad</li><li>Správa dokumentů</li><li>Správa anket</li></ul></div>
-<div class='card'><h3>👥 Členové výboru</h3><ul><li>Předseda SVJ</li><li>Místopředseda</li><li>Člen výboru</li></ul></div>
-<div class='card'><h3>☎️ Dodavatelé</h3><ul><li>Servis výtahu</li><li>Elektrikář</li><li>Instalatér</li><li>Úklidová firma</li></ul></div>
-<div class='card'><h3>🤖 AI Asistent SVJ</h3><input style='width:100%;padding:10px' placeholder='Kdy proběhla poslední revize elektro?'></div>
-</div>
-<div class='bottom-nav'><div>🏠 Domů</div><div>🔧 Závady</div><div>📄 Dokumenty</div><div>🗳 Ankety</div></div>
-<script>function toggleDark(){document.body.classList.toggle('dark')}</script>
-</body></html>
+<header class="header-top">
+  <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
+  <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
+</header>
+<div class="hero"><span>Vítejte v portálu SVJ 1233 / 1234</span></div>
+<nav class="nav"><a href="#dashboard">Dashboard</a><a href="#zavady">Závady</a><a href="#dokumenty">Dokumenty</a><a href="#vybor">Výbor</a><a href="#revize">Revize</a><a id="darkToggle">🌙 Režim</a></nav>
+<main class="container">
+<section id="dashboard"><h3>Dashboard</h3><div class="dashboard"><div class="card metric"><h2>24</h2>Bytů</div><div class="card metric"><h2>2</h2>Vchody</div><div class="card metric"><h2 id="faultCount">–</h2>Aktivní závady</div><div class="card metric"><h2>1</h2>Anketa</div></div></section>
+<div class="card"><h3>Rychlé akce</h3><div class="tiles"><a class="tile" href="#zavady">🔧 Závady</a><a class="tile" href="#dokumenty">📄 Dokumenty</a><a class="tile" href="#ankety">🗳 Ankety</a><a class="tile" href="#ai">🤖 AI Asistent</a></div></div>
+<section class="card" id="zavady"><h3>Nahlášení závady</h3><p class="muted">Závadu může odeslat pouze přihlášený uživatel.</p><form id="faultForm" class="form-grid"><label>Byt<select id="byt" required></select></label><label>Popis závady<textarea id="popis" required maxlength="1000" placeholder="Popište místo a závadu co nejpřesněji"></textarea></label><label>Fotografie (volitelná)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="submitFault" type="submit" disabled>Odeslat závadu</button><div id="faultStatus" class="status" role="status"></div></form></section>
+<section class="card"><h3>Poslední závady</h3><div id="faultList" class="fault-list"><p class="muted">Načítám data…</p></div></section>
+<section class="card" id="dokumenty"><h3>📄 Dokumenty ke stažení</h3><a class="doc" href="stanovy.pdf" download>📄 Stanovy SVJ</a><a class="doc" href="domovni-rad.pdf" download>📄 Domovní řád</a><a class="doc" href="zapis-ze-schuze.pdf" download>📄 Zápis ze schůze</a><a class="doc" href="rozpocet.pdf" download>📄 Rozpočet SVJ</a><p class="muted">PDF soubory nahrajte na GitHub vedle souboru index.html pod uvedenými názvy.</p></section>
+<div class="card"><h3>📈 Fond oprav</h3><svg width="100%" height="180" viewBox="0 0 330 180" aria-label="Ukázkový graf fondu oprav"><polyline fill="none" stroke="#d88967" stroke-width="4" points="20,140 90,120 160,100 230,80 300,60"/></svg></div>
+<section class="card" id="revize"><h3>📅 Kalendář revizí</h3><ul><li>Výtah - 15.12.2026</li><li>Hasicí přístroje - 18.12.2026</li><li>Elektro - 10.01.2027</li></ul></section>
+<section class="card" id="vybor"><h3>⚙️ Sekce výboru</h3><ul><li>Správa závad</li><li>Správa dokumentů</li><li>Správa anket</li></ul><p class="muted">Role výboru a změna stavu závad budou doplněny po vytvoření uživatelských rolí.</p></section>
+<div class="card"><h3>👥 Členové výboru</h3><ul><li>Předseda SVJ</li><li>Místopředseda</li><li>Člen výboru</li></ul></div>
+<div class="card"><h3>☎️ Dodavatelé</h3><ul><li>Servis výtahu</li><li>Elektrikář</li><li>Instalatér</li><li>Úklidová firma</li></ul></div>
+<section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
+</main>
+<nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#dokumenty">📄<br>Dokumenty</a><a href="#ankety">🗳<br>Ankety</a></nav>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
+<script>
+const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
+const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
+const SESSION_KEY='svj-supabase-session';
+const el=id=>document.getElementById(id);
+let memoryStore={};
+let storageAvailable=true;
+try{const t='__svj_test__';window.localStorage.setItem(t,'1');window.localStorage.removeItem(t)}catch(e){storageAvailable=false}
+function storageGet(key){try{return storageAvailable?window.localStorage.getItem(key):(memoryStore[key]??null)}catch(e){return memoryStore[key]??null}}
+function storageSet(key,value){try{if(storageAvailable)window.localStorage.setItem(key,value);else memoryStore[key]=value}catch(e){memoryStore[key]=value}}
+function storageRemove(key){try{if(storageAvailable)window.localStorage.removeItem(key);else delete memoryStore[key]}catch(e){delete memoryStore[key]}}
+let session=loadSession();
+
+for(const v of ['A','B']) for(let i=1;i<=12;i++){
+  const o=document.createElement('option');
+  o.value=v+String(i).padStart(2,'0'); o.textContent=o.value; el('byt').appendChild(o);
+}
+function message(node,text,ok=true){node.textContent=text;node.className='status '+(ok?'ok':'bad')}
+function escapeHtml(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function loadSession(){try{return JSON.parse(storageGet(SESSION_KEY)||'null')}catch{return null}}
+function saveSession(value){session=value;if(value)storageSet(SESSION_KEY,JSON.stringify(value));else storageRemove(SESSION_KEY)}
+function authHeaders(json=true){const h={apikey:SUPABASE_KEY};if(json)h['Content-Type']='application/json';if(session?.access_token)h.Authorization='Bearer '+session.access_token;return h}
+async function api(path,options={}){
+  const response=await fetch(SUPABASE_URL+path,{...options,headers:{...authHeaders(options.json!==false),...(options.headers||{})}});
+  const text=await response.text(); let data=null; try{data=text?JSON.parse(text):null}catch{data=text}
+  if(!response.ok)throw new Error(data?.msg||data?.message||data?.error_description||('HTTP '+response.status));
+  return data;
+}
+function openLogin(){el('loginModal').classList.add('open');el('email').focus()}
+function closeLogin(){el('loginModal').classList.remove('open')}
+el('openLogin').addEventListener('click',openLogin);
+el('closeLogin').addEventListener('click',closeLogin);
+el('loginModal').addEventListener('click',e=>{if(e.target===el('loginModal'))closeLogin()});
+el('darkToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');storageSet('svj-dark',String(document.body.classList.contains('dark')))});
+if(storageGet('svj-dark')==='true')document.body.classList.add('dark');
+
+function renderAuth(){
+  const user=session?.user;
+  if(user){
+    el('authArea').innerHTML=`<div class="user-panel"><span>${escapeHtml(user.email)}</span><button class="logout" id="logoutBtn">Odhlásit</button></div>`;
+    el('submitFault').disabled=false;
+    el('logoutBtn').onclick=()=>{saveSession(null);renderAuth()};
+  }else{
+    el('authArea').innerHTML='<button class="auth-button" id="openLogin">👤 Přihlášení</button>';
+    el('authArea').querySelector('button').onclick=openLogin;
+    el('submitFault').disabled=true;
+  }
+}
+el('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const button=e.submitter; button.disabled=true;
+  try{
+    const data=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:el('email').value.trim(),password:el('password').value})});
+    saveSession(data); renderAuth(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
+  }catch(err){message(el('loginStatus'),'Přihlášení se nezdařilo: '+err.message,false)}finally{button.disabled=false}
+});
+async function loadFaults(){
+  try{
+    const data=await api('/rest/v1/Zavady?select=id,created_at,byt,popis,foto_url,stav&order=created_at.desc&limit=30');
+    const active=data.filter(x=>!['Hotovo','Vyresena','Vyřešena'].includes(x.stav)).length;
+    el('faultCount').textContent=active;
+    el('faultList').innerHTML=data.length?data.map(z=>`<article class="fault"><div class="fault-head"><strong>${escapeHtml(z.byt||'Bez bytu')}</strong><span class="badge">${escapeHtml(z.stav||'Nova')}</span></div><p>${escapeHtml(z.popis||'')}</p>${z.foto_url?`<p><a href="${escapeHtml(z.foto_url)}" target="_blank" rel="noopener">Zobrazit fotografii</a></p>`:''}<div class="muted">${z.created_at?new Date(z.created_at).toLocaleString('cs-CZ'):''}</div></article>`).join(''):'<p class="muted">Zatím nejsou evidované žádné závady.</p>';
+  }catch(err){el('faultList').innerHTML=`<p class="muted">Závady nelze načíst: ${escapeHtml(err.message)}</p>`}
+}
+async function uploadPhoto(file){
+  if(!file)return null; if(file.size>5*1024*1024)throw new Error('Fotografie může mít maximálně 5 MB.');
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+  const uid=session?.user?.id||'user'; const uuid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2));
+  const path=`${uid}/${Date.now()}-${uuid}.${ext}`;
+  await api('/storage/v1/object/Zavady/'+encodeURI(path),{method:'POST',body:file,json:false,headers:{'Content-Type':file.type||'application/octet-stream','x-upsert':'false'}});
+  return SUPABASE_URL+'/storage/v1/object/public/Zavady/'+path;
+}
+el('faultForm').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!session?.access_token)return message(el('faultStatus'),'Nejdříve se přihlaste.',false);
+  const popis=el('popis').value.trim(); if(!popis)return message(el('faultStatus'),'Doplňte popis závady.',false);
+  const btn=el('submitFault'); btn.disabled=true; btn.textContent='Odesílám…';
+  try{
+    let photoUrl=null; const file=el('foto').files[0];
+    if(file){try{photoUrl=await uploadPhoto(file)}catch(err){message(el('faultStatus'),'Fotografii se nepodařilo nahrát, závada bude uložena bez fotografie: '+err.message,false)}}
+    await api('/rest/v1/Zavady',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({byt:el('byt').value,popis,foto_url:photoUrl,stav:'Nova'})});
+    message(el('faultStatus'),'Závada byla úspěšně uložena.'); el('popis').value=''; el('foto').value=''; await loadFaults();
+  }catch(err){message(el('faultStatus'),'Závadu se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=!session;btn.textContent='Odeslat závadu'}
+});
+renderAuth(); loadFaults();
+</script>
+</body>
+</html>
