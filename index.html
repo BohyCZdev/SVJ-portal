@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang='cs'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>SVJ 1233 / 1234</title>
+<style>
+:root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff}
+body.dark{--light:#1f2225;--card:#2c3034;color:#eee}
+*{box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{margin:0;background:var(--light);padding-bottom:85px;transition:.3s}
+.header-top{background:#6f7479;color:#fff;padding:18px 20px;display:flex;justify-content:space-between}
+.hero{height:300px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('dum.png') center/cover no-repeat;display:flex;align-items:end;justify-content:center}
+.hero span{background:rgba(216,137,103,.92);color:#fff;padding:10px 18px;border-radius:12px;margin-bottom:20px}
+.container{max-width:1200px;margin:auto;padding:18px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.dashboard,.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.metric,.tile{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(135deg,#faf2ee,#fff)}
+.tile{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-weight:700}
+.doc{padding:10px;background:#faf2ee;border-radius:10px;margin:8px 0}
+.nav{position:sticky;top:0;background:#fff;padding:10px;display:flex;gap:15px;justify-content:center;border-bottom:1px solid #ddd}
+.nav a{text-decoration:none;color:#666;font-weight:600}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 0}
+canvas{max-width:100%}
+button{background:var(--orange);color:white;border:none;padding:10px 14px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class='header-top'><div><h1 style='margin:0'>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div><div>👤 Přihlášení</div></div>
+<div class='hero'><span>Vítejte v portálu SVJ 1233 / 1234</span></div>
+<div class='nav'><a>Dashboard</a><a>Dokumenty</a><a>Výbor</a><a>Revize</a><a onclick='toggleDark()'>🌙 Režim</a></div>
+<div class='container'>
+<h3>Dashboard</h3>
+<div class='dashboard'>
+<div class='card metric'><h2>24</h2>Bytů</div>
+<div class='card metric'><h2>2</h2>Vchody</div>
+<div class='card metric'><h2>3</h2>Aktivní závady</div>
+<div class='card metric'><h2>1</h2>Anketa</div>
+</div>
+<div class='card'><h3>Dlaždice Microsoft 365 styl</h3><div class='tiles'><div class='tile'>🔧 Závady</div><div class='tile'>📄 Dokumenty</div><div class='tile'>🗳 Ankety</div><div class='tile'>🤖 AI Asistent</div></div></div>
+<div class='card'><h3>Nahlášení závady</h3><select><option>A01</option><option>A12</option><option>B01</option><option>B12</option></select><br><br><textarea style='width:100%;height:80px' placeholder='Popis závady'></textarea><br><br><input type='file'><br><br><button>Odeslat závadu</button></div>
+<div class='card'><h3>📄 Dokumenty</h3><div class='doc'>Stanovy SVJ</div><div class='doc'>Domovní řád</div><div class='doc'>Zápisy ze schůzí</div><div class='doc'>Rozpočet SVJ</div></div>
+<div class='card'><h3>📈 Fond oprav</h3><svg width='100%' height='180'><polyline fill='none' stroke='#d88967' stroke-width='4' points='20,140 90,120 160,100 230,80 300,60'/></svg></div>
+<div class='card'><h3>📅 Kalendář revizí</h3><ul><li>Výtah - 15.12.2026</li><li>Hasicí přístroje - 18.12.2026</li><li>Elektro - 10.01.2027</li></ul></div>
+<div class='card'><h3>⚙️ Sekce výboru</h3><ul><li>Správa závad</li><li>Správa dokumentů</li><li>Správa anket</li></ul></div>
+<div class='card'><h3>👥 Členové výboru</h3><ul><li>Předseda SVJ</li><li>Místopředseda</li><li>Člen výboru</li></ul></div>
+<div class='card'><h3>☎️ Dodavatelé</h3><ul><li>Servis výtahu</li><li>Elektrikář</li><li>Instalatér</li><li>Úklidová firma</li></ul></div>
+<div class='card'><h3>🤖 AI Asistent SVJ</h3><input style='width:100%;padding:10px' placeholder='Kdy proběhla poslední revize elektro?'></div>
+</div>
+<div class='bottom-nav'><div>🏠 Domů</div><div>🔧 Závady</div><div>📄 Dokumenty</div><div>🗳 Ankety</div></div>
+<script>function toggleDark(){document.body.classList.toggle('dark')}</script>
+</body></html>
