@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.7.1">
+<meta name="svj-app-version" content="6.7.2">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -68,7 +68,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="winter" data-app-version="6.7.1">
+<body class="winter" data-app-version="6.7.2">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -95,7 +95,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.7.1</div>
+<div class="version-badge">v6.7.2</div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modal-card"><div class="modal-head"><h3 id="passwordTitle">Změnit heslo</h3><button class="close" id="closePassword" type="button">×</button></div><form id="passwordForm" class="form-grid"><label>Nové heslo<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required></label><label>Nové heslo znovu<input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="10" required></label><p class="password-rules">Použijte alespoň 10 znaků. Doporučená je kombinace slov, čísla a speciálního znaku.</p><button type="submit">Uložit nové heslo</button><div id="passwordStatus" class="status" role="status"></div></form></div></div>
@@ -105,7 +105,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.7.1';
+const APP_VERSION='6.7.2';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -379,11 +379,11 @@ async function loadBoardMembers(){
 }
 async function loadFaults(){
   try{
-    const data=await api('/rest/v1/Zavady?select=id,created_at,byt,popis,foto_url,stav,user_id,poznamka_vyboru&order=created_at.desc&limit=30');
+    const data=await api('/rest/v1/rpc/prehled_zavad',{method:'POST',body:'{}'});
     const active=data.filter(x=>!['Hotovo','Vyresena','Vyřešena'].includes(x.stav)).length;
     el('faultCount').textContent=active;
     el('faultList').innerHTML=data.length?data.map(z=>`<article class="fault"><div class="fault-head"><strong>${escapeHtml(z.byt||'Bez bytu')}</strong><span class="badge">${escapeHtml(z.stav||'Nova')}</span></div><p>${escapeHtml(z.popis||'')}</p>${z.foto_url?`<p><a href="${escapeHtml(z.foto_url)}" target="_blank" rel="noopener">Zobrazit fotografii</a></p>`:''}<div class="muted">${z.created_at?new Date(z.created_at).toLocaleString('cs-CZ'):''}</div></article>`).join(''):'<p class="muted">Zatím nejsou evidované žádné závady.</p>';
-  }catch(err){el('faultList').innerHTML=`<p class="muted">Závady nelze načíst: ${escapeHtml(err.message)}</p>`}
+  }catch(err){el('faultCount').textContent='!';el('faultList').innerHTML=`<div class="status bad" style="display:block"><strong>Závady nelze načíst.</strong><br>${escapeHtml(err.message)}</div>`;console.error('Přehled závad:',err)}
 }
 async function uploadPhoto(file){
   if(!file)return null; if(file.size>5*1024*1024)throw new Error('Fotografie může mít maximálně 5 MB.');
