@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.7.4c">
+<meta name="svj-app-version" content="6.7.4d">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -65,6 +65,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 
 /* Identifikace závady e-mailem nebo bytem */
 .fault-id-box{border:1px solid var(--border);border-radius:14px;padding:14px;background:rgba(216,137,103,.06)}.fault-mode{display:flex;gap:18px;flex-wrap:wrap;margin:9px 0 13px}.fault-mode label{display:flex;align-items:center;gap:7px;cursor:pointer}.fault-mode input{width:auto}.fault-id-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field-note{font-size:.8rem;color:var(--muted);margin:5px 0 0}.field-locked{background:#f1f3f4!important;color:#666!important}.fault-current-user{margin-top:9px;font-size:.86rem;color:var(--muted)}@media(max-width:600px){.fault-id-grid{grid-template-columns:1fr}}
+.mention-wrap{position:relative;min-width:0}.mention-suggestions{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:25;background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:0 10px 24px rgba(0,0,0,.18);max-height:210px;overflow:auto}.mention-item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;background:transparent;color:var(--text);border-radius:0;text-align:left}.mention-item:hover,.mention-item:focus{background:#fff1ea;color:#7a412d}.mention-item small{color:var(--muted)}.mention-tag{color:#7b55a5;font-weight:700;background:#f1eafa;border-radius:5px;padding:1px 3px}.mention-help{font-size:.77rem;color:var(--muted);margin:4px 0 0}
 /* Dynamicky seznam clenu vyboru */
 .board-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.member-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--border);border-left:5px solid var(--orange);border-radius:16px;padding:15px;background:var(--card)}.member-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#f2ded4;color:#774936;display:grid;place-items:center;font-size:1.15rem;font-weight:800;flex:0 0 64px}.member-info{min-width:0}.member-info h4{margin:0 0 3px}.member-function{color:var(--orange);font-weight:700;margin-bottom:9px}.member-contact{display:flex;align-items:flex-start;gap:7px;margin:6px 0;overflow-wrap:anywhere}.member-contact a{color:var(--text);text-decoration:none}.member-contact a:hover{text-decoration:underline;color:var(--orange)}
 
@@ -77,7 +78,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="winter" data-app-version="6.7.4c">
+<body class="winter" data-app-version="6.7.4d">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -104,7 +105,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.7.4c</div>
+<div class="version-badge">v6.7.4d</div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modal-card"><div class="modal-head"><h3 id="passwordTitle">Změnit heslo</h3><button class="close" id="closePassword" type="button">×</button></div><form id="passwordForm" class="form-grid"><label>Nové heslo<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required></label><label>Nové heslo znovu<input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="10" required></label><p class="password-rules">Použijte alespoň 10 znaků. Doporučená je kombinace slov, čísla a speciálního znaku.</p><button type="submit">Uložit nové heslo</button><div id="passwordStatus" class="status" role="status"></div></form></div></div>
@@ -114,7 +115,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.7.4c';
+const APP_VERSION='6.7.4d';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -206,7 +207,7 @@ function createSnow(){const layer=el('snowLayer');if(!layer||window.matchMedia('
 createSnow();
 
 
-function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls();loadBoardMembers();loadPortalAdmins();loadFaultUsers()}
+function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls();loadBoardMembers();loadPortalAdmins();loadFaultUsers();loadMentionUsers()}
 function renderAuth(){
   const user=session?.user;
   if(user){
@@ -226,7 +227,7 @@ el('loginForm').addEventListener('submit',async e=>{
   e.preventDefault(); const button=e.submitter; button.disabled=true;
   try{
     const data=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:el('email').value.trim(),password:el('password').value})});
-    saveSession(data); renderAuth(); await loadFaults(); await loadBoard(); await loadPolls(); await loadBoardMembers(); await loadPortalAdmins(); await loadFaultUsers(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
+    saveSession(data); renderAuth(); await loadFaults(); await loadBoard(); await loadPolls(); await loadBoardMembers(); await loadPortalAdmins(); await loadFaultUsers(); await loadMentionUsers(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
   }catch(err){message(el('loginStatus'),'Přihlášení se nezdařilo: '+err.message,false)}finally{button.disabled=false}
 });
 
@@ -266,6 +267,17 @@ async function loadProfile(){
 let boardPosts=[];
 let boardReactions=[];
 let boardComments=[];
+
+let mentionUsers=[];
+function formatMentions(text=''){const safe=escapeHtml(text);return safe.replace(/(^|\s)@([\p{L}\p{N}._-]+(?:\s+[\p{L}\p{N}._-]+){0,2})/gu,(m,prefix,name)=>`${prefix}<span class="mention-tag">@${name}</span>`)}
+async function loadMentionUsers(){if(!session?.access_token){mentionUsers=[];return}try{mentionUsers=await api('/rest/v1/rpc/uzivatele_pro_zminky',{method:'POST',body:'{}'})}catch(err){mentionUsers=[];console.warn('Uživatelé pro označení:',err.message)}}
+function bindMentionInput(input,box){
+  let selectedIds=[];const close=()=>box.classList.add('hidden');
+  input.addEventListener('input',()=>{const cursor=input.selectionStart||input.value.length,before=input.value.slice(0,cursor),match=before.match(/(?:^|\s)@([^@\n]{0,40})$/u);if(!match){close();return}const query=match[1].trim().toLocaleLowerCase('cs-CZ');const found=mentionUsers.filter(u=>{const name=(u.zobrazovane_jmeno||u.email||'').toLocaleLowerCase('cs-CZ');return !query||name.includes(query)}).slice(0,8);box.innerHTML=found.map(u=>`<button type="button" class="mention-item" data-id="${u.id}" data-name="${escapeHtml(u.zobrazovane_jmeno||u.email)}"><span>${escapeHtml(u.zobrazovane_jmeno||u.email)}</span><small>${escapeHtml(u.byt||'')}</small></button>`).join('');box.classList.toggle('hidden',!found.length)});
+  box.addEventListener('click',e=>{const button=e.target.closest('.mention-item');if(!button)return;const cursor=input.selectionStart||input.value.length,before=input.value.slice(0,cursor),after=input.value.slice(cursor);input.value=before.replace(/@([^@\n]*)$/u,'@'+button.dataset.name+' ')+after;if(!selectedIds.includes(button.dataset.id))selectedIds.push(button.dataset.id);input.focus();close()});
+  input.getMentionIds=()=>selectedIds;document.addEventListener('click',e=>{if(!e.target.closest('.mention-wrap'))close()});
+}
+
 function boardCard(p){
   const category=escapeHtml(p.kategorie||'Ostatni'),file=p.soubor_url||'',isImg=/\.(jpe?g|png|webp)(\?|$)/i.test(file);
   const reactions=boardReactions.filter(r=>Number(r.nastenka_id)===Number(p.id));
@@ -273,7 +285,7 @@ function boardCard(p){
   const mine=reactions.find(r=>r.user_id===session?.user?.id)?.hodnota||0;
   const comments=boardComments.filter(c=>Number(c.nastenka_id)===Number(p.id));
   const social=session?.user?`<div class="reaction-row"><button type="button" class="reaction-btn ${mine===1?'active':''}" data-reaction="1">👍 <span>${up}</span></button><button type="button" class="reaction-btn ${mine===-1?'active':''}" data-reaction="-1">👎 <span>${down}</span></button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div>`:`<div class="reaction-row"><button class="reaction-btn" disabled>👍 ${up}</button><button class="reaction-btn" disabled>👎 ${down}</button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div><p class="social-login-note">Pro reakci nebo komentář se přihlaste.</p>`;
-  const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item" data-comment-id="${c.id}"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${escapeHtml(c.obsah)}</p>${c.user_id===session?.user?.id?`<div class="comment-actions"><button type="button" class="comment-action edit-comment">✏️ Upravit</button><button type="button" class="comment-action delete delete-comment">🗑 Smazat</button></div>`:''}</div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><input maxlength="500" required placeholder="Napište stručný názor…"><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
+  const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item" data-comment-id="${c.id}"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${formatMentions(c.obsah)}</p>${c.user_id===session?.user?.id?`<div class="comment-actions"><button type="button" class="comment-action edit-comment">✏️ Upravit</button><button type="button" class="comment-action delete delete-comment">🗑 Smazat</button></div>`:''}</div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><div class="mention-wrap"><input maxlength="500" required placeholder="Napište stručný názor… Použijte @ pro označení"><div class="mention-suggestions hidden"></div><p class="mention-help">Napište @ a začněte psát jméno.</p></div><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
   return `<article class="board-post" data-post-id="${p.id}" data-category="${category}"><div class="board-meta"><span class="chip">${category}</span><span class="chip">Vchod ${escapeHtml(p.vchod||'Oba')}</span>${p.dulezite?'<span class="chip">⚠️ Důležité</span>':''}</div><h4>${escapeHtml(p.nadpis||'Bez názvu')}</h4><p>${escapeHtml(p.obsah||'').replace(/\n/g,'<br>')}</p>${isImg?`<img class="board-media" src="${escapeHtml(file)}" alt="Příloha k oznámení">`:file?`<a class="board-link" href="${escapeHtml(file)}" target="_blank" rel="noopener">📎 Otevřít přílohu</a>`:''}<div class="muted">${p.created_at?new Date(p.created_at).toLocaleDateString('cs-CZ'):''}${p.platnost_do?' • platí do '+new Date(p.platnost_do).toLocaleDateString('cs-CZ'):''}</div><div class="board-author">👤 Vložil/a: <strong>${escapeHtml(p.autor_jmeno||'Výbor SVJ')}</strong></div><div class="board-social">${social}${thread}</div></article>`
 }
 function bindBoardSocial(root){
@@ -303,11 +315,17 @@ function bindBoardSocial(root){
       try{await api('/rest/v1/nastenka_komentare?id=eq.'+commentId+'&user_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadBoard()}catch(err){alert('Komentář se nepodařilo smazat: '+err.message)}finally{button.disabled=false}
     }));
 
-    const form=card.querySelector('.comment-form');if(form)form.addEventListener('submit',async e=>{
-      e.preventDefault();const input=form.querySelector('input'),status=card.querySelector('.comment-status'),text=input.value.trim();if(!text)return;
-      const btn=e.submitter;btn.disabled=true;
-      try{await api('/rest/v1/nastenka_komentare',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nastenka_id:postId,user_id:session.user.id,obsah:text})});input.value='';await loadBoard()}catch(err){message(status,'Komentář se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=false}
-    });
+    const form=card.querySelector('.comment-form');
+    if(form){
+      const input=form.querySelector('input'),mentionBox=form.querySelector('.mention-suggestions');
+      bindMentionInput(input,mentionBox);
+      form.addEventListener('submit',async e=>{
+        e.preventDefault();const status=card.querySelector('.comment-status'),text=input.value.trim();if(!text)return;
+        const btn=e.submitter;btn.disabled=true;
+        try{await api('/rest/v1/nastenka_komentare',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nastenka_id:postId,user_id:session.user.id,obsah:text,mentioned_user_ids:input.getMentionIds()})});input.value='';await loadBoard()}
+        catch(err){message(status,'Komentář se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=false}
+      });
+    }
   });
 }
 async function loadBoard(){
@@ -315,7 +333,7 @@ async function loadBoard(){
     const today=new Date().toISOString().slice(0,10);
     boardPosts=await api('/rest/v1/rpc/nastenka_feed',{method:'POST',body:'{}'});
     const ids=boardPosts.map(x=>x.id);
-    if(ids.length&&session?.access_token){const inIds='('+ids.join(',')+')';[boardReactions,boardComments]=await Promise.all([api('/rest/v1/nastenka_reakce?select=nastenka_id,user_id,hodnota&nastenka_id=in.'+inIds),api('/rest/v1/nastenka_komentare?select=id,nastenka_id,user_id,autor_jmeno,obsah,created_at&nastenka_id=in.'+inIds+'&order=created_at.asc')])}else{boardReactions=[];boardComments=[]}
+    if(ids.length&&session?.access_token){const inIds='('+ids.join(',')+')';[boardReactions,boardComments]=await Promise.all([api('/rest/v1/nastenka_reakce?select=nastenka_id,user_id,hodnota&nastenka_id=in.'+inIds),api('/rest/v1/nastenka_komentare?select=id,nastenka_id,user_id,autor_jmeno,obsah,created_at,mentioned_user_ids&nastenka_id=in.'+inIds+'&order=created_at.asc')])}else{boardReactions=[];boardComments=[]}
     el('boardCount').textContent=boardPosts.length;
     el('boardPreview').innerHTML=boardPosts.length?boardPosts.slice(0,3).map(boardCard).join(''):'<div class="empty">Na nástěnce zatím nejsou žádné aktuální příspěvky.</div>';
     el('boardAll').innerHTML=boardPosts.map(boardCard).join('');bindBoardSocial(el('boardPreview'));bindBoardSocial(el('boardAll'));
@@ -508,7 +526,7 @@ el('faultForm').addEventListener('submit',async e=>{
     }catch(err){console.warn('Obnovení relace:',err.message)}
   }
   renderAuth();
-  await Promise.allSettled([loadFaults(),loadBoard(),loadPolls(),loadBoardMembers(),loadPortalAdmins(),loadFaultUsers()]);
+  await Promise.allSettled([loadFaults(),loadBoard(),loadPolls(),loadBoardMembers(),loadPortalAdmins(),loadFaultUsers(),loadMentionUsers()]);
   handleRecoveryLink();
 })();
 </script>
