@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.7.3">
+<meta name="svj-app-version" content="6.7.4">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -62,6 +62,11 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 /* Dynamicky seznam clenu vyboru */
 .board-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.member-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--border);border-left:5px solid var(--orange);border-radius:16px;padding:15px;background:var(--card)}.member-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#f2ded4;color:#774936;display:grid;place-items:center;font-size:1.15rem;font-weight:800;flex:0 0 64px}.member-info{min-width:0}.member-info h4{margin:0 0 3px}.member-function{color:var(--orange);font-weight:700;margin-bottom:9px}.member-contact{display:flex;align-items:flex-start;gap:7px;margin:6px 0;overflow-wrap:anywhere}.member-contact a{color:var(--text);text-decoration:none}.member-contact a:hover{text-decoration:underline;color:var(--orange)}
 
+
+/* Zmínky, historie anket a identifikace závad */
+.mention-wrap{position:relative}.mention-suggestions{position:absolute;left:0;right:0;bottom:calc(100% + 5px);z-index:25;background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:0 10px 24px rgba(0,0,0,.16);max-height:190px;overflow:auto}.mention-item{display:flex;justify-content:space-between;gap:10px;width:100%;padding:9px 11px;background:transparent;color:var(--text);border-radius:0;text-align:left}.mention-item:hover,.mention-item.active{background:#fff1ea;color:#7a412d}.mention-tag{color:#8a65b5;font-weight:700}.poll-history-panel{margin-top:16px;border-top:1px solid var(--border);padding-top:16px}.poll-history-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.poll-history-toolbar input{flex:1;min-width:220px}.poll-history-list{display:grid;gap:12px;margin-top:12px}.poll-history-button{width:auto;background:#6f7479}.fault-identification{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fault-mode{display:flex;gap:15px;flex-wrap:wrap}.fault-mode label{display:flex;align-items:center;gap:6px}.fault-mode input{width:auto}.field-note{font-size:.82rem;color:var(--muted);margin-top:4px}
+@media(max-width:600px){.fault-identification{grid-template-columns:1fr}.poll-history-toolbar input,.poll-history-button{width:100%}}
+
 /* Profil uzivatele a sprava hesla */
 .profile-trigger{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);padding:7px 11px}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#f2ded4;border:2px solid rgba(255,255,255,.8);display:grid;place-items:center;color:#774936;font-weight:800;flex:0 0 auto}.avatar.large{width:96px;height:96px;border-color:var(--orange);font-size:1.55rem}.avatar-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.profile-summary{line-height:1.45}.profile-summary strong{display:block}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.readonly{background:#f1f3f4!important;color:#666!important}.secondary{background:#6f7479}.danger{background:#a83d35}.text-button{background:transparent;color:var(--orange);padding:5px 0;text-align:left;width:auto}.modal-card.wide{width:min(650px,100%);max-height:90vh;overflow:auto}.password-rules{font-size:.86rem;color:var(--muted);margin:0}.profile-actions{display:flex;gap:9px;flex-wrap:wrap}.profile-actions button{width:auto}.login-links{display:flex;justify-content:flex-end;margin-top:-3px}.auth-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:600px){.profile-grid{grid-template-columns:1fr}.profile-trigger .auth-name{display:none}.avatar-wrap{justify-content:center;text-align:center}.profile-actions button{width:100%}}
@@ -71,7 +76,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="winter" data-app-version="6.7.3">
+<body class="winter" data-app-version="6.7.4">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -85,9 +90,9 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card season-note"><div class="season-icon">❄️</div><div><h3 style="margin:0 0 5px">Zimní informace</h3><span class="muted">Sledujte odstávky, revize, zimní údržbu a aktuální upozornění pro oba vchody.</span></div></section>
 <section class="card" id="nastenka"><div class="board-toolbar"><div><h3 style="margin:0">📌 E-Nástěnka</h3><p class="muted">Aktuality, zajímavosti a upozornění pro SVJ 1233 / 1234.</p></div><button type="button" id="showAllBoard">Zobrazit vše</button></div><div id="boardPreview" class="board-preview"><p class="muted">Načítám nástěnku…</p></div><div id="boardAll" class="board-grid hidden"></div></section>
 <section class="card admin-board hidden" id="boardAdmin"><h3>➕ Přidat příspěvek na E-Nástěnku</h3><form id="boardForm" class="form-grid"><div class="form-row"><label>Nadpis<input id="boardTitle" maxlength="120" required></label><label>Kategorie<select id="boardCategory"><option>Dulezite</option><option>Opravy</option><option>Informace</option><option>Akce</option><option>Ostatni</option></select></label></div><label>Text<textarea id="boardContent" maxlength="3000" required></textarea></label><div class="form-row"><label>Vchod<select id="boardEntrance"><option>Oba</option><option>1233</option><option>1234</option></select></label><label>Platnost do<input id="boardValidTo" type="date"></label></div><label><input id="boardImportant" type="checkbox" style="width:auto"> Označit jako důležité</label><label>Obrázek nebo PDF (volitelné)<input id="boardFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label><button type="submit">Publikovat na nástěnku</button><div id="boardStatus" class="status" role="status"></div></form></section>
-<section class="card" id="ankety"><div class="board-toolbar"><div><h3 style="margin:0">🗳 Nezávazné ankety</h3><p class="muted">Jeden přihlášený uživatel může v každé anketě hlasovat právě jednou.</p></div></div><div id="pollList" class="poll-list"><div class="poll-login">Pro zobrazení anket se přihlaste.</div></div></section>
+<section class="card" id="ankety"><div class="board-toolbar"><div><h3 style="margin:0">🗳 Nezávazné ankety</h3><p class="muted">Jeden přihlášený uživatel může v každé anketě hlasovat právě jednou.</p></div></div><div id="pollList" class="poll-list"><div class="poll-login">Pro zobrazení anket se přihlaste.</div></div><div class="poll-history-panel"><div class="poll-history-toolbar"><button type="button" id="togglePollHistory" class="poll-history-button">Historie anket</button><input id="pollHistorySearch" class="hidden" type="search" placeholder="Hledat podle tématu, slova, roku nebo data…"></div><div id="pollHistoryList" class="poll-history-list hidden"></div></div></section>
 <section class="card poll-admin hidden" id="pollAdmin"><h3>➕ Vytvořit novou anketu</h3><form id="pollForm" class="form-grid"><label>Název ankety<input id="pollTitle" maxlength="180" required placeholder="Např. Barva výmalby společných prostor"></label><label>Popis<textarea id="pollDescription" maxlength="3000" placeholder="Krátké vysvětlení otázky"></textarea></label><div class="form-row"><label>Vchod<select id="pollEntrance"><option>Oba</option><option>1233</option><option>1234</option></select></label><label>Hlasování končí<input id="pollEnd" type="datetime-local" required></label></div><label><input id="pollResultsAfterVote" type="checkbox" style="width:auto" checked> Zobrazit výsledky po odhlasování</label><div><strong>Možnosti odpovědi</strong><div id="pollOptionBuilder" class="option-builder"></div><button id="addPollOption" type="button" style="margin-top:8px">＋ Přidat možnost</button></div><button type="submit">Publikovat anketu</button><div id="pollAdminStatus" class="status" role="status"></div></form></section>
-<section class="card" id="zavady"><h3>Nahlášení závady</h3><p class="muted">Závadu může odeslat pouze přihlášený uživatel.</p><form id="faultForm" class="form-grid"><label>Byt<select id="byt" required></select></label><label>Popis závady<textarea id="popis" required maxlength="1000" placeholder="Popište místo a závadu co nejpřesněji"></textarea></label><label>Fotografie (volitelná)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="submitFault" type="submit" disabled>Odeslat závadu</button><div id="faultStatus" class="status" role="status"></div></form></section>
+<section class="card" id="zavady"><h3>Nahlášení závady</h3><p class="muted">Závadu může odeslat pouze přihlášený uživatel.</p><form id="faultForm" class="form-grid"><div><strong>Identifikace oznamovatele</strong><div class="fault-mode"><label><input type="radio" name="faultIdentityMode" value="email" checked> podle e-mailu</label><label><input type="radio" name="faultIdentityMode" value="byt"> podle bytu</label></div></div><div class="fault-identification"><label>E-mail<select id="faultEmail" required></select><div class="field-note">Výběrem e-mailu se automaticky doplní byt.</div></label><label>Byt<select id="byt" required></select><div class="field-note">Výběrem bytu se automaticky doplní e-mail.</div></label></div><label>Popis závady<textarea id="popis" required maxlength="1000" placeholder="Popište místo a závadu co nejpřesněji"></textarea></label><label>Fotografie (volitelná)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="submitFault" type="submit" disabled>Odeslat závadu</button><div id="faultStatus" class="status" role="status"></div></form></section>
 <section class="card"><h3>Poslední závady</h3><div id="faultList" class="fault-list"><p class="muted">Načítám data…</p></div></section>
 <section class="card" id="dokumenty"><h3>📄 Dokumenty ke stažení</h3><a class="doc" href="stanovy.pdf" download>📄 Stanovy SVJ</a><a class="doc" href="domovni-rad.pdf" download>📄 Domovní řád</a><a class="doc" href="zapis-ze-schuze.pdf" download>📄 Zápis ze schůze</a><a class="doc" href="rozpocet.pdf" download>📄 Rozpočet SVJ</a><p class="muted">PDF soubory nahrajte na GitHub vedle souboru index.html pod uvedenými názvy.</p></section>
 <div class="card"><h3>📈 Fond oprav</h3><svg width="100%" height="180" viewBox="0 0 330 180" aria-label="Ukázkový graf fondu oprav"><polyline fill="none" stroke="#d88967" stroke-width="4" points="20,140 90,120 160,100 230,80 300,60"/></svg></div>
@@ -98,7 +103,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.7.3</div>
+<div class="version-badge">v6.7.4</div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modal-card"><div class="modal-head"><h3 id="passwordTitle">Změnit heslo</h3><button class="close" id="closePassword" type="button">×</button></div><form id="passwordForm" class="form-grid"><label>Nové heslo<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required></label><label>Nové heslo znovu<input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="10" required></label><p class="password-rules">Použijte alespoň 10 znaků. Doporučená je kombinace slov, čísla a speciálního znaku.</p><button type="submit">Uložit nové heslo</button><div id="passwordStatus" class="status" role="status"></div></form></div></div>
@@ -108,7 +113,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.7.3';
+const APP_VERSION='6.7.4';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -196,11 +201,11 @@ el('profileLogout').addEventListener('click',logoutUser);
 el('darkToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');storageSet('svj-dark',String(document.body.classList.contains('dark')))});
 if(storageGet('svj-dark')==='true')document.body.classList.add('dark');
 
-function createSnow(){const layer=el('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<26;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(10+Math.random()*18)+'px';f.style.opacity=(.35+Math.random()*.55);f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
+function createSnow(){const layer=el('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<52;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(10+Math.random()*18)+'px';f.style.opacity=(.35+Math.random()*.55);f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
 createSnow();
 
 
-function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls();loadBoardMembers();loadPortalAdmins()}
+function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls();loadBoardMembers();loadPortalAdmins();loadMentionUsers();loadFaultUsers()}
 function renderAuth(){
   const user=session?.user;
   if(user){
@@ -220,7 +225,7 @@ el('loginForm').addEventListener('submit',async e=>{
   e.preventDefault(); const button=e.submitter; button.disabled=true;
   try{
     const data=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:el('email').value.trim(),password:el('password').value})});
-    saveSession(data); renderAuth(); await loadFaults(); await loadBoard(); await loadPolls(); await loadBoardMembers(); await loadPortalAdmins(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
+    saveSession(data); renderAuth(); await loadFaults(); await loadBoard(); await loadPolls(); await loadBoardMembers(); await loadPortalAdmins(); await loadMentionUsers(); await loadFaultUsers(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
   }catch(err){message(el('loginStatus'),'Přihlášení se nezdařilo: '+err.message,false)}finally{button.disabled=false}
 });
 
@@ -260,6 +265,36 @@ async function loadProfile(){
 let boardPosts=[];
 let boardReactions=[];
 let boardComments=[];
+
+let mentionUsers=[];
+let faultUsers=[];
+function formatMentions(text=''){return escapeHtml(text).replace(/(^|\s)@([\p{L}\p{N}._-]+(?:\s+[\p{L}\p{N}._-]+){0,2})/gu,(m,prefix,name)=>`${prefix}<span class="mention-tag">@${name}</span>`)}
+async function loadMentionUsers(){
+  if(!session?.access_token){mentionUsers=[];return}
+  try{mentionUsers=await api('/rest/v1/rpc/uzivatele_pro_zminky',{method:'POST',body:'{}'})}catch(err){mentionUsers=[];console.warn('Zmínky:',err.message)}
+}
+function bindMentionInput(input,box){
+  let selectedIds=[];
+  const close=()=>box.classList.add('hidden');
+  input.addEventListener('input',()=>{
+    const cursor=input.selectionStart||input.value.length,before=input.value.slice(0,cursor),match=before.match(/(?:^|\s)@([^@\s]{0,40})$/u);
+    if(!match){close();return}
+    const q=match[1].toLocaleLowerCase('cs-CZ');
+    const found=mentionUsers.filter(u=>(u.zobrazovane_jmeno||u.email||'').toLocaleLowerCase('cs-CZ').includes(q)).slice(0,8);
+    box.innerHTML=found.map(u=>`<button type="button" class="mention-item" data-id="${u.id}" data-name="${escapeHtml(u.zobrazovane_jmeno||u.email)}"><span>${escapeHtml(u.zobrazovane_jmeno||u.email)}</span><small>${escapeHtml(u.byt||'')}</small></button>`).join('');
+    box.classList.toggle('hidden',!found.length);
+  });
+  box.addEventListener('click',e=>{
+    const btn=e.target.closest('.mention-item');if(!btn)return;
+    const cursor=input.selectionStart||input.value.length,before=input.value.slice(0,cursor),after=input.value.slice(cursor);
+    input.value=before.replace(/@([^@\s]*)$/u,'@'+btn.dataset.name+' ')+after;
+    if(!selectedIds.includes(btn.dataset.id))selectedIds.push(btn.dataset.id);
+    input.focus();close();
+  });
+  input.getMentionIds=()=>selectedIds;
+  document.addEventListener('click',e=>{if(!e.target.closest('.mention-wrap'))close()});
+}
+
 function boardCard(p){
   const category=escapeHtml(p.kategorie||'Ostatni'),file=p.soubor_url||'',isImg=/\.(jpe?g|png|webp)(\?|$)/i.test(file);
   const reactions=boardReactions.filter(r=>Number(r.nastenka_id)===Number(p.id));
@@ -267,7 +302,7 @@ function boardCard(p){
   const mine=reactions.find(r=>r.user_id===session?.user?.id)?.hodnota||0;
   const comments=boardComments.filter(c=>Number(c.nastenka_id)===Number(p.id));
   const social=session?.user?`<div class="reaction-row"><button type="button" class="reaction-btn ${mine===1?'active':''}" data-reaction="1">👍 <span>${up}</span></button><button type="button" class="reaction-btn ${mine===-1?'active':''}" data-reaction="-1">👎 <span>${down}</span></button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div>`:`<div class="reaction-row"><button class="reaction-btn" disabled>👍 ${up}</button><button class="reaction-btn" disabled>👎 ${down}</button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div><p class="social-login-note">Pro reakci nebo komentář se přihlaste.</p>`;
-  const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item" data-comment-id="${c.id}"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${escapeHtml(c.obsah)}</p>${c.user_id===session?.user?.id?`<div class="comment-actions"><button type="button" class="comment-action edit-comment">✏️ Upravit</button><button type="button" class="comment-action delete delete-comment">🗑 Smazat</button></div>`:''}</div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><input maxlength="500" required placeholder="Napište stručný názor…"><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
+  const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item" data-comment-id="${c.id}"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${formatMentions(c.obsah)}</p>${c.user_id===session?.user?.id?`<div class="comment-actions"><button type="button" class="comment-action edit-comment">✏️ Upravit</button><button type="button" class="comment-action delete delete-comment">🗑 Smazat</button></div>`:''}</div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><div class="mention-wrap"><input maxlength="500" required placeholder="Napište stručný názor… Použijte @ pro označení uživatele"><div class="mention-suggestions hidden"></div></div><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
   return `<article class="board-post" data-post-id="${p.id}" data-category="${category}"><div class="board-meta"><span class="chip">${category}</span><span class="chip">Vchod ${escapeHtml(p.vchod||'Oba')}</span>${p.dulezite?'<span class="chip">⚠️ Důležité</span>':''}</div><h4>${escapeHtml(p.nadpis||'Bez názvu')}</h4><p>${escapeHtml(p.obsah||'').replace(/\n/g,'<br>')}</p>${isImg?`<img class="board-media" src="${escapeHtml(file)}" alt="Příloha k oznámení">`:file?`<a class="board-link" href="${escapeHtml(file)}" target="_blank" rel="noopener">📎 Otevřít přílohu</a>`:''}<div class="muted">${p.created_at?new Date(p.created_at).toLocaleDateString('cs-CZ'):''}${p.platnost_do?' • platí do '+new Date(p.platnost_do).toLocaleDateString('cs-CZ'):''}</div><div class="board-author">👤 Vložil/a: <strong>${escapeHtml(p.autor_jmeno||'Výbor SVJ')}</strong></div><div class="board-social">${social}${thread}</div></article>`
 }
 function bindBoardSocial(root){
@@ -297,11 +332,11 @@ function bindBoardSocial(root){
       try{await api('/rest/v1/nastenka_komentare?id=eq.'+commentId+'&user_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadBoard()}catch(err){alert('Komentář se nepodařilo smazat: '+err.message)}finally{button.disabled=false}
     }));
 
-    const form=card.querySelector('.comment-form');if(form)form.addEventListener('submit',async e=>{
+    const form=card.querySelector('.comment-form');if(form){const mentionInput=form.querySelector('input'),mentionBox=form.querySelector('.mention-suggestions');bindMentionInput(mentionInput,mentionBox);form.addEventListener('submit',async e=>{
       e.preventDefault();const input=form.querySelector('input'),status=card.querySelector('.comment-status'),text=input.value.trim();if(!text)return;
       const btn=e.submitter;btn.disabled=true;
-      try{await api('/rest/v1/nastenka_komentare',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nastenka_id:postId,user_id:session.user.id,obsah:text})});input.value='';await loadBoard()}catch(err){message(status,'Komentář se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=false}
-    });
+      try{await api('/rest/v1/nastenka_komentare',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nastenka_id:postId,user_id:session.user.id,obsah:text,mentioned_user_ids:input.getMentionIds?input.getMentionIds():[]})});input.value='';await loadBoard()}catch(err){message(status,'Komentář se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=false}
+    });}
   });
 }
 async function loadBoard(){
@@ -338,21 +373,36 @@ function pollCard(p,options,myVote){
   const now=new Date(),start=new Date(p.zacatek),end=new Date(p.konec),active=p.publikovano&&now>=start&&now<end;
   const voted=!!myVote,closed=now>=end;
   return `<article class="poll-card ${closed?'closed':''}" data-poll-id="${p.id}"><div class="poll-meta"><span class="chip">Vchod ${escapeHtml(p.vchod)}</span><span class="chip">${active?'Aktivní':closed?'Ukončená':'Připravovaná'}</span><span class="chip">do ${pollDate(p.konec)}</span></div><h4>${escapeHtml(p.nazev)}</h4>${p.popis?`<p>${escapeHtml(p.popis).replace(/\n/g,'<br>')}</p>`:''}<div class="poll-options">${options.map(o=>`<label class="poll-option"><input type="radio" name="poll-${p.id}" value="${o.id}" ${voted||!active?'disabled':''} ${myVote&&Number(myVote.moznost_id)===Number(o.id)?'checked':''}><span>${escapeHtml(o.text_moznosti)}</span></label>`).join('')}</div><div class="poll-actions">${active&&!voted?`<button type="button" class="vote-button">Odeslat hlas</button>`:''}${voted?'<span class="badge">✓ Hlas odeslán</span>':''}<button type="button" class="results-button">Výsledky</button></div><div class="status poll-status" role="status"></div><div class="poll-results hidden"></div></article>`}
+
+let allPollsCache=[],pollOptionsCache=[],pollVotesCache=[];
+function bindPollCards(root){
+  root.querySelectorAll('.poll-card').forEach(card=>{
+    const pollId=Number(card.dataset.pollId),status=card.querySelector('.poll-status'),results=card.querySelector('.poll-results');
+    const voteBtn=card.querySelector('.vote-button');if(voteBtn)voteBtn.onclick=async()=>{const selected=card.querySelector('input[type=radio]:checked');if(!selected)return message(status,'Vyberte jednu možnost.',false);voteBtn.disabled=true;try{await api('/rest/v1/anketa_hlasy',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({anketa_id:pollId,moznost_id:Number(selected.value),user_id:session.user.id})});message(status,'Hlas byl úspěšně uložen.');await loadPolls()}catch(err){message(status,'Hlas se nepodařilo uložit: '+err.message,false)}finally{voteBtn.disabled=false}};
+    card.querySelector('.results-button').onclick=async()=>{results.classList.toggle('hidden');if(!results.classList.contains('hidden'))await loadPollResults(pollId,results)};
+  });
+}
+function renderPollHistory(){
+  const q=(el('pollHistorySearch').value||'').trim().toLocaleLowerCase('cs-CZ');
+  const closed=allPollsCache.filter(p=>new Date()>=new Date(p.konec)).filter(p=>{const hay=[p.nazev,p.popis,p.vchod,new Date(p.konec).toLocaleDateString('cs-CZ'),new Date(p.konec).getFullYear()].join(' ').toLocaleLowerCase('cs-CZ');return !q||hay.includes(q)});
+  el('pollHistoryList').innerHTML=closed.length?closed.map(p=>pollCard(p,pollOptionsCache.filter(o=>Number(o.anketa_id)===Number(p.id)),pollVotesCache.find(v=>Number(v.anketa_id)===Number(p.id)))).join(''):'<div class="empty">Žádná ukončená anketa neodpovídá hledání.</div>';
+  bindPollCards(el('pollHistoryList'));
+}
+el('togglePollHistory').addEventListener('click',()=>{const hidden=el('pollHistoryList').classList.toggle('hidden');el('pollHistorySearch').classList.toggle('hidden',hidden);el('togglePollHistory').textContent=hidden?'Historie anket':'Skrýt historii';if(!hidden)renderPollHistory()});
+el('pollHistorySearch').addEventListener('input',renderPollHistory);
 async function loadPolls(){
   if(!session?.access_token){el('pollList').innerHTML='<div class="poll-login">Pro zobrazení anket se přihlaste.</div>';el('pollCount').textContent='–';return}
   try{
-    const [polls,options,votes]=await Promise.all([
+    [allPollsCache,pollOptionsCache,pollVotesCache]=await Promise.all([
       api('/rest/v1/ankety?select=*&order=created_at.desc'),
       api('/rest/v1/anketa_moznosti?select=*&order=anketa_id.asc,poradi.asc'),
       api('/rest/v1/anketa_hlasy?select=anketa_id,moznost_id,user_id&user_id=eq.'+encodeURIComponent(session.user.id))
     ]);
-    const activeCount=polls.filter(p=>p.publikovano&&new Date()>=new Date(p.zacatek)&&new Date()<new Date(p.konec)).length;el('pollCount').textContent=activeCount;
-    el('pollList').innerHTML=polls.length?polls.map(p=>pollCard(p,options.filter(o=>Number(o.anketa_id)===Number(p.id)),votes.find(v=>Number(v.anketa_id)===Number(p.id)))).join(''):'<div class="empty">Zatím nejsou vytvořené žádné ankety.</div>';
-    el('pollList').querySelectorAll('.poll-card').forEach(card=>{
-      const pollId=Number(card.dataset.pollId),status=card.querySelector('.poll-status'),results=card.querySelector('.poll-results');
-      const voteBtn=card.querySelector('.vote-button');if(voteBtn)voteBtn.onclick=async()=>{const selected=card.querySelector('input[type=radio]:checked');if(!selected)return message(status,'Vyberte jednu možnost.',false);voteBtn.disabled=true;try{await api('/rest/v1/anketa_hlasy',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({anketa_id:pollId,moznost_id:Number(selected.value),user_id:session.user.id})});message(status,'Hlas byl úspěšně uložen.');await loadPolls()}catch(err){message(status,'Hlas se nepodařilo uložit: '+err.message,false)}finally{voteBtn.disabled=false}};
-      card.querySelector('.results-button').onclick=async()=>{results.classList.toggle('hidden');if(!results.classList.contains('hidden'))await loadPollResults(pollId,results)};
-    });
+    const now=new Date(),active=allPollsCache.filter(p=>p.publikovano&&now>=new Date(p.zacatek)&&now<new Date(p.konec)),closed=allPollsCache.filter(p=>now>=new Date(p.konec));
+    el('pollCount').textContent=active.length;
+    const shown=active.length?active:(closed.length?[closed[0]]:[]);
+    el('pollList').innerHTML=shown.length?shown.map(p=>pollCard(p,pollOptionsCache.filter(o=>Number(o.anketa_id)===Number(p.id)),pollVotesCache.find(v=>Number(v.anketa_id)===Number(p.id)))).join(''):'<div class="empty">Zatím nejsou vytvořené žádné ankety.</div>';
+    bindPollCards(el('pollList'));if(!el('pollHistoryList').classList.contains('hidden'))renderPollHistory();
   }catch(err){el('pollCount').textContent='0';el('pollList').innerHTML=`<div class="empty">Ankety nelze načíst: ${escapeHtml(err.message)}</div>`}
 }
 el('pollForm').addEventListener('submit',async e=>{
@@ -392,6 +442,21 @@ async function loadPortalAdmins(){
     }else wrap.classList.add('hidden');
   }catch(err){wrap.classList.add('hidden');console.warn('Správce portálu:',err.message)}
 }
+
+async function loadFaultUsers(){
+  if(!session?.access_token)return;
+  try{
+    faultUsers=await api('/rest/v1/rpc/uzivatele_pro_zavady',{method:'POST',body:'{}'});
+    const current=faultUsers.find(u=>u.id===session.user.id);
+    el('faultEmail').innerHTML='<option value="">Vyberte e-mail</option>'+faultUsers.map(u=>`<option value="${escapeHtml(u.email||'')}" data-byt="${escapeHtml(u.byt||'')}">${escapeHtml(u.email||'Bez e-mailu')}</option>`).join('');
+    if(current){el('faultEmail').value=current.email||'';if(current.byt)el('byt').value=current.byt}
+  }catch(err){console.warn('Uživatelé pro závady:',err.message)}
+}
+function syncFaultFromEmail(){const u=faultUsers.find(x=>x.email===el('faultEmail').value);if(u?.byt)el('byt').value=u.byt}
+function syncFaultFromFlat(){const u=faultUsers.find(x=>x.byt===el('byt').value);el('faultEmail').value=u?.email||''}
+el('faultEmail').addEventListener('change',syncFaultFromEmail);
+el('byt').addEventListener('change',()=>{if(document.querySelector('input[name="faultIdentityMode"]:checked')?.value==='byt')syncFaultFromFlat()});
+document.querySelectorAll('input[name="faultIdentityMode"]').forEach(r=>r.addEventListener('change',()=>{const byEmail=r.value==='email'&&r.checked;el('faultEmail').disabled=!byEmail;el('byt').disabled=byEmail;if(byEmail)syncFaultFromEmail();else syncFaultFromFlat()}));
 async function loadFaults(){
   try{
     const data=await api('/rest/v1/Zavady?select=id,created_at,byt,popis,foto_url,stav,user_id,poznamka_vyboru&order=created_at.desc&limit=30');
@@ -415,7 +480,7 @@ el('faultForm').addEventListener('submit',async e=>{
   try{
     let photoUrl=null; const file=el('foto').files[0];
     if(file){try{photoUrl=await uploadPhoto(file)}catch(err){message(el('faultStatus'),'Fotografii se nepodařilo nahrát, závada bude uložena bez fotografie: '+err.message,false)}}
-    await api('/rest/v1/Zavady',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:session.user.id,byt:el('byt').value,popis,foto_url:photoUrl,stav:'Nova'})});
+    await api('/rest/v1/Zavady',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:session.user.id,identifikace_user_id:(faultUsers.find(u=>u.email===el('faultEmail').value)||{}).id||null,kontakt_email:el('faultEmail').value||session.user.email,byt:el('byt').value,popis,foto_url:photoUrl,stav:'Nova'})});
     message(el('faultStatus'),'Závada byla úspěšně uložena.'); el('popis').value=''; el('foto').value=''; await loadFaults();
   }catch(err){message(el('faultStatus'),'Závadu se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=!session;btn.textContent='Odeslat závadu'}
 });
@@ -427,8 +492,9 @@ el('faultForm').addEventListener('submit',async e=>{
     }catch(err){console.warn('Obnovení relace:',err.message)}
   }
   renderAuth();
-  await Promise.allSettled([loadFaults(),loadBoard(),loadPolls(),loadBoardMembers(),loadPortalAdmins()]);
+  await Promise.allSettled([loadFaults(),loadBoard(),loadPolls(),loadBoardMembers(),loadPortalAdmins(),loadMentionUsers(),loadFaultUsers()]);
   handleRecoveryLink();
+  el('byt').disabled=true;
 })();
 </script>
 </body>
