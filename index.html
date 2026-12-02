@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.5.0">
+<meta name="svj-app-version" content="6.6.0">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -46,6 +46,11 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 
 
 
+
+.board-preview,.board-grid{align-items:start}
+.board-post{align-self:start;height:auto}
+.comment-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}.comment-action{width:auto;background:transparent;color:var(--muted);border:0;padding:4px 7px;font-size:.82rem}.comment-action:hover{color:var(--orange)}.comment-action.delete:hover{color:#b3261e}.comment-edit-form{display:grid;gap:8px;margin-top:8px}.comment-edit-form textarea{min-height:70px}.comment-edit-buttons{display:flex;gap:7px}.comment-edit-buttons button{width:auto;padding:7px 10px}
+
 /* Reakce a jednoduche komentare E-nastenky */
 .board-social{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}.reaction-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.reaction-btn{width:auto;background:#f0f3f5;color:#40474c;border:1px solid var(--border);padding:8px 11px}.reaction-btn.active{background:#fee8dd;color:#8b442b;border-color:#e4a185}.reaction-btn:disabled{opacity:.6}.comment-toggle{width:auto;background:transparent;color:var(--orange);border:1px solid var(--border);padding:8px 11px}.comment-thread{margin-top:12px;display:grid;gap:9px}.comment-item{background:#f5f7f8;border-radius:12px;padding:10px 12px}.dark .comment-item{background:#353a3e}.comment-head{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;margin-bottom:5px}.comment-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.comment-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.comment-form input{min-width:0}.comment-form button{width:auto}.social-login-note{font-size:.84rem;color:var(--muted);margin:8px 0 0}.version-badge{position:fixed;right:8px;bottom:72px;z-index:9;background:rgba(70,75,79,.78);color:#fff;padding:3px 7px;border-radius:8px;font-size:.7rem;pointer-events:none}
 @media(max-width:600px){.comment-form{grid-template-columns:1fr}.comment-form button{width:100%}.reaction-btn,.comment-toggle{font-size:.86rem}}
@@ -59,7 +64,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="winter" data-app-version="6.5.0">
+<body class="winter" data-app-version="6.6.0">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -86,7 +91,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.5.0</div>
+<div class="version-badge">v6.6.0</div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modal-card"><div class="modal-head"><h3 id="passwordTitle">Změnit heslo</h3><button class="close" id="closePassword" type="button">×</button></div><form id="passwordForm" class="form-grid"><label>Nové heslo<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required></label><label>Nové heslo znovu<input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="10" required></label><p class="password-rules">Použijte alespoň 10 znaků. Doporučená je kombinace slov, čísla a speciálního znaku.</p><button type="submit">Uložit nové heslo</button><div id="passwordStatus" class="status" role="status"></div></form></div></div>
@@ -96,7 +101,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.5.0';
+const APP_VERSION='6.6.0';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -235,7 +240,7 @@ function boardCard(p){
   const mine=reactions.find(r=>r.user_id===session?.user?.id)?.hodnota||0;
   const comments=boardComments.filter(c=>Number(c.nastenka_id)===Number(p.id));
   const social=session?.user?`<div class="reaction-row"><button type="button" class="reaction-btn ${mine===1?'active':''}" data-reaction="1">👍 <span>${up}</span></button><button type="button" class="reaction-btn ${mine===-1?'active':''}" data-reaction="-1">👎 <span>${down}</span></button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div>`:`<div class="reaction-row"><button class="reaction-btn" disabled>👍 ${up}</button><button class="reaction-btn" disabled>👎 ${down}</button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div><p class="social-login-note">Pro reakci nebo komentář se přihlaste.</p>`;
-  const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${escapeHtml(c.obsah)}</p></div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><input maxlength="500" required placeholder="Napište stručný názor…"><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
+  const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item" data-comment-id="${c.id}"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${escapeHtml(c.obsah)}</p>${c.user_id===session?.user?.id?`<div class="comment-actions"><button type="button" class="comment-action edit-comment">✏️ Upravit</button><button type="button" class="comment-action delete delete-comment">🗑 Smazat</button></div>`:''}</div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><input maxlength="500" required placeholder="Napište stručný názor…"><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
   return `<article class="board-post" data-post-id="${p.id}" data-category="${category}"><div class="board-meta"><span class="chip">${category}</span><span class="chip">Vchod ${escapeHtml(p.vchod||'Oba')}</span>${p.dulezite?'<span class="chip">⚠️ Důležité</span>':''}</div><h4>${escapeHtml(p.nadpis||'Bez názvu')}</h4><p>${escapeHtml(p.obsah||'').replace(/\n/g,'<br>')}</p>${isImg?`<img class="board-media" src="${escapeHtml(file)}" alt="Příloha k oznámení">`:file?`<a class="board-link" href="${escapeHtml(file)}" target="_blank" rel="noopener">📎 Otevřít přílohu</a>`:''}<div class="muted">${p.created_at?new Date(p.created_at).toLocaleDateString('cs-CZ'):''}${p.platnost_do?' • platí do '+new Date(p.platnost_do).toLocaleDateString('cs-CZ'):''}</div><div class="board-social">${social}${thread}</div></article>`
 }
 function bindBoardSocial(root){
@@ -252,6 +257,19 @@ function bindBoardSocial(root){
         await loadBoard();
       }catch(err){alert('Reakci se nepodařilo uložit: '+err.message)}finally{btn.disabled=false}
     }));
+
+    card.querySelectorAll('.edit-comment').forEach(button=>button.addEventListener('click',()=>{
+      const item=button.closest('.comment-item'),commentId=Number(item.dataset.commentId),comment=boardComments.find(c=>Number(c.id)===commentId);if(!comment)return;
+      const textNode=item.querySelector('.comment-text'),actions=item.querySelector('.comment-actions');actions.classList.add('hidden');textNode.classList.add('hidden');
+      const edit=document.createElement('form');edit.className='comment-edit-form';edit.innerHTML=`<textarea maxlength="500" required>${escapeHtml(comment.obsah)}</textarea><div class="comment-edit-buttons"><button type="submit">Uložit</button><button type="button" class="secondary cancel-edit">Zrušit</button></div><div class="status"></div>`;item.appendChild(edit);
+      edit.querySelector('.cancel-edit').onclick=()=>{edit.remove();textNode.classList.remove('hidden');actions.classList.remove('hidden')};
+      edit.addEventListener('submit',async e=>{e.preventDefault();const value=edit.querySelector('textarea').value.trim(),status=edit.querySelector('.status');if(!value)return message(status,'Komentář nesmí být prázdný.',false);const submit=e.submitter;submit.disabled=true;try{await api('/rest/v1/nastenka_komentare?id=eq.'+commentId+'&user_id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({obsah:value})});await loadBoard()}catch(err){message(status,'Komentář se nepodařilo upravit: '+err.message,false)}finally{submit.disabled=false}});
+    }));
+    card.querySelectorAll('.delete-comment').forEach(button=>button.addEventListener('click',async()=>{
+      const item=button.closest('.comment-item'),commentId=Number(item.dataset.commentId);if(!confirm('Opravdu chcete tento komentář smazat?'))return;button.disabled=true;
+      try{await api('/rest/v1/nastenka_komentare?id=eq.'+commentId+'&user_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadBoard()}catch(err){alert('Komentář se nepodařilo smazat: '+err.message)}finally{button.disabled=false}
+    }));
+
     const form=card.querySelector('.comment-form');if(form)form.addEventListener('submit',async e=>{
       e.preventDefault();const input=form.querySelector('input'),status=card.querySelector('.comment-status'),text=input.value.trim();if(!text)return;
       const btn=e.submitter;btn.disabled=true;
