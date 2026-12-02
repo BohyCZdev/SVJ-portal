@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.7.4b">
+<meta name="svj-app-version" content="6.7.4c">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -62,6 +62,9 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 
 /* Historie anket */
 .poll-history-panel{margin-top:16px;border-top:1px solid var(--border);padding-top:16px}.poll-history-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.poll-history-toolbar input{flex:1;min-width:220px}.poll-history-list{display:grid;gap:12px;margin-top:12px}.poll-history-button{width:auto;background:#6f7479}@media(max-width:600px){.poll-history-toolbar input,.poll-history-button{width:100%}}
+
+/* Identifikace závady e-mailem nebo bytem */
+.fault-id-box{border:1px solid var(--border);border-radius:14px;padding:14px;background:rgba(216,137,103,.06)}.fault-mode{display:flex;gap:18px;flex-wrap:wrap;margin:9px 0 13px}.fault-mode label{display:flex;align-items:center;gap:7px;cursor:pointer}.fault-mode input{width:auto}.fault-id-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field-note{font-size:.8rem;color:var(--muted);margin:5px 0 0}.field-locked{background:#f1f3f4!important;color:#666!important}.fault-current-user{margin-top:9px;font-size:.86rem;color:var(--muted)}@media(max-width:600px){.fault-id-grid{grid-template-columns:1fr}}
 /* Dynamicky seznam clenu vyboru */
 .board-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.member-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--border);border-left:5px solid var(--orange);border-radius:16px;padding:15px;background:var(--card)}.member-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#f2ded4;color:#774936;display:grid;place-items:center;font-size:1.15rem;font-weight:800;flex:0 0 64px}.member-info{min-width:0}.member-info h4{margin:0 0 3px}.member-function{color:var(--orange);font-weight:700;margin-bottom:9px}.member-contact{display:flex;align-items:flex-start;gap:7px;margin:6px 0;overflow-wrap:anywhere}.member-contact a{color:var(--text);text-decoration:none}.member-contact a:hover{text-decoration:underline;color:var(--orange)}
 
@@ -74,7 +77,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="winter" data-app-version="6.7.4b">
+<body class="winter" data-app-version="6.7.4c">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -90,7 +93,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card admin-board hidden" id="boardAdmin"><h3>➕ Přidat příspěvek na E-Nástěnku</h3><form id="boardForm" class="form-grid"><div class="form-row"><label>Nadpis<input id="boardTitle" maxlength="120" required></label><label>Kategorie<select id="boardCategory"><option>Dulezite</option><option>Opravy</option><option>Informace</option><option>Akce</option><option>Ostatni</option></select></label></div><label>Text<textarea id="boardContent" maxlength="3000" required></textarea></label><div class="form-row"><label>Vchod<select id="boardEntrance"><option>Oba</option><option>1233</option><option>1234</option></select></label><label>Platnost do<input id="boardValidTo" type="date"></label></div><label><input id="boardImportant" type="checkbox" style="width:auto"> Označit jako důležité</label><label>Obrázek nebo PDF (volitelné)<input id="boardFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label><button type="submit">Publikovat na nástěnku</button><div id="boardStatus" class="status" role="status"></div></form></section>
 <section class="card" id="ankety"><div class="board-toolbar"><div><h3 style="margin:0">🗳 Nezávazné ankety</h3><p class="muted">Jeden přihlášený uživatel může v každé anketě hlasovat právě jednou.</p></div></div><div id="pollList" class="poll-list"><div class="poll-login">Pro zobrazení anket se přihlaste.</div></div><div class="poll-history-panel"><div class="poll-history-toolbar"><button type="button" id="togglePollHistory" class="poll-history-button">Historie anket</button><input id="pollHistorySearch" class="hidden" type="search" placeholder="Hledat podle tématu, slova, roku nebo data…"></div><div id="pollHistoryList" class="poll-history-list hidden"></div></div></section>
 <section class="card poll-admin hidden" id="pollAdmin"><h3>➕ Vytvořit novou anketu</h3><form id="pollForm" class="form-grid"><label>Název ankety<input id="pollTitle" maxlength="180" required placeholder="Např. Barva výmalby společných prostor"></label><label>Popis<textarea id="pollDescription" maxlength="3000" placeholder="Krátké vysvětlení otázky"></textarea></label><div class="form-row"><label>Vchod<select id="pollEntrance"><option>Oba</option><option>1233</option><option>1234</option></select></label><label>Hlasování končí<input id="pollEnd" type="datetime-local" required></label></div><label><input id="pollResultsAfterVote" type="checkbox" style="width:auto" checked> Zobrazit výsledky po odhlasování</label><div><strong>Možnosti odpovědi</strong><div id="pollOptionBuilder" class="option-builder"></div><button id="addPollOption" type="button" style="margin-top:8px">＋ Přidat možnost</button></div><button type="submit">Publikovat anketu</button><div id="pollAdminStatus" class="status" role="status"></div></form></section>
-<section class="card" id="zavady"><h3>Nahlášení závady</h3><p class="muted">Závadu může odeslat pouze přihlášený uživatel.</p><form id="faultForm" class="form-grid"><label>Byt<select id="byt" required></select></label><label>Popis závady<textarea id="popis" required maxlength="1000" placeholder="Popište místo a závadu co nejpřesněji"></textarea></label><label>Fotografie (volitelná)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="submitFault" type="submit" disabled>Odeslat závadu</button><div id="faultStatus" class="status" role="status"></div></form></section>
+<section class="card" id="zavady"><h3>Nahlášení závady</h3><p class="muted">Závadu může odeslat pouze přihlášený uživatel.</p><form id="faultForm" class="form-grid"><div class="fault-id-box"><strong>Identifikace oznamovatele</strong><div class="fault-mode"><label><input type="radio" name="faultIdentityMode" value="email" checked> podle e-mailu</label><label><input type="radio" name="faultIdentityMode" value="byt"> podle bytu</label></div><div class="fault-id-grid"><label>E-mail<select id="faultEmail" required><option value="">Načítám uživatele…</option></select><p class="field-note">Po výběru e-mailu se byt doplní automaticky.</p></label><label>Byt<select id="byt" required></select><p class="field-note">Po výběru bytu se e-mail doplní automaticky.</p></label></div><div id="faultCurrentUser" class="fault-current-user"></div></div><label>Popis závady<textarea id="popis" required maxlength="1000" placeholder="Popište místo a závadu co nejpřesněji"></textarea></label><label>Fotografie (volitelná)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="submitFault" type="submit" disabled>Odeslat závadu</button><div id="faultStatus" class="status" role="status"></div></form></section>
 <section class="card"><h3>Poslední závady</h3><div id="faultList" class="fault-list"><p class="muted">Načítám data…</p></div></section>
 <section class="card" id="dokumenty"><h3>📄 Dokumenty ke stažení</h3><a class="doc" href="stanovy.pdf" download>📄 Stanovy SVJ</a><a class="doc" href="domovni-rad.pdf" download>📄 Domovní řád</a><a class="doc" href="zapis-ze-schuze.pdf" download>📄 Zápis ze schůze</a><a class="doc" href="rozpocet.pdf" download>📄 Rozpočet SVJ</a><p class="muted">PDF soubory nahrajte na GitHub vedle souboru index.html pod uvedenými názvy.</p></section>
 <div class="card"><h3>📈 Fond oprav</h3><svg width="100%" height="180" viewBox="0 0 330 180" aria-label="Ukázkový graf fondu oprav"><polyline fill="none" stroke="#d88967" stroke-width="4" points="20,140 90,120 160,100 230,80 300,60"/></svg></div>
@@ -101,7 +104,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.7.4b</div>
+<div class="version-badge">v6.7.4c</div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modal-card"><div class="modal-head"><h3 id="passwordTitle">Změnit heslo</h3><button class="close" id="closePassword" type="button">×</button></div><form id="passwordForm" class="form-grid"><label>Nové heslo<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required></label><label>Nové heslo znovu<input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="10" required></label><p class="password-rules">Použijte alespoň 10 znaků. Doporučená je kombinace slov, čísla a speciálního znaku.</p><button type="submit">Uložit nové heslo</button><div id="passwordStatus" class="status" role="status"></div></form></div></div>
@@ -111,7 +114,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.7.4b';
+const APP_VERSION='6.7.4c';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -203,7 +206,7 @@ function createSnow(){const layer=el('snowLayer');if(!layer||window.matchMedia('
 createSnow();
 
 
-function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls();loadBoardMembers();loadPortalAdmins()}
+function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls();loadBoardMembers();loadPortalAdmins();loadFaultUsers()}
 function renderAuth(){
   const user=session?.user;
   if(user){
@@ -223,7 +226,7 @@ el('loginForm').addEventListener('submit',async e=>{
   e.preventDefault(); const button=e.submitter; button.disabled=true;
   try{
     const data=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:el('email').value.trim(),password:el('password').value})});
-    saveSession(data); renderAuth(); await loadFaults(); await loadBoard(); await loadPolls(); await loadBoardMembers(); await loadPortalAdmins(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
+    saveSession(data); renderAuth(); await loadFaults(); await loadBoard(); await loadPolls(); await loadBoardMembers(); await loadPortalAdmins(); await loadFaultUsers(); message(el('loginStatus'),'Přihlášení proběhlo úspěšně.'); setTimeout(closeLogin,600);
   }catch(err){message(el('loginStatus'),'Přihlášení se nezdařilo: '+err.message,false)}finally{button.disabled=false}
 });
 
@@ -451,6 +454,25 @@ async function loadPortalAdmins(){
     }else wrap.classList.add('hidden');
   }catch(err){wrap.classList.add('hidden');console.warn('Správce portálu:',err.message)}
 }
+
+let faultUsers=[];
+async function loadFaultUsers(){
+  if(!session?.access_token){faultUsers=[];el('faultEmail').innerHTML='<option value="">Nejdříve se přihlaste</option>';return}
+  try{
+    faultUsers=await api('/rest/v1/rpc/uzivatele_pro_zavady',{method:'POST',body:'{}'});
+    el('faultEmail').innerHTML='<option value="">Vyberte e-mail</option>'+faultUsers.map(u=>`<option value="${escapeHtml(u.email||'')}" data-id="${u.id}" data-byt="${escapeHtml(u.byt||'')}">${escapeHtml(u.email||'Bez e-mailu')}${u.byt?' • '+escapeHtml(u.byt):''}</option>`).join('');
+    const current=faultUsers.find(u=>u.id===session.user.id);
+    if(current){el('faultEmail').value=current.email||'';if(current.byt)el('byt').value=current.byt;el('faultCurrentUser').textContent='Přihlášený účet: '+(current.email||'')+(current.byt?' • byt '+current.byt:'')}
+    applyFaultMode();
+  }catch(err){faultUsers=[];el('faultEmail').innerHTML='<option value="">Uživatele nelze načíst</option>';el('faultCurrentUser').textContent='Seznam uživatelů se nepodařilo načíst: '+err.message;console.warn('Uživatelé pro závady:',err.message)}
+}
+function selectedFaultMode(){return document.querySelector('input[name="faultIdentityMode"]:checked')?.value||'email'}
+function syncFaultFromEmail(){const u=faultUsers.find(x=>x.email===el('faultEmail').value);if(u?.byt)el('byt').value=u.byt;el('faultCurrentUser').textContent=u?'Vybráno: '+u.email+(u.byt?' • byt '+u.byt:''):'Vyberte e-mail oznamovatele.'}
+function syncFaultFromFlat(){const matches=faultUsers.filter(x=>x.byt===el('byt').value);const u=matches[0];el('faultEmail').value=u?.email||'';el('faultCurrentUser').textContent=u?'Vybráno: byt '+u.byt+' • '+u.email:'K tomuto bytu zatím není přiřazen žádný e-mail.'}
+function applyFaultMode(){const emailMode=selectedFaultMode()==='email';el('faultEmail').disabled=!emailMode;el('byt').disabled=emailMode;el('faultEmail').classList.toggle('field-locked',!emailMode);el('byt').classList.toggle('field-locked',emailMode);if(emailMode)syncFaultFromEmail();else syncFaultFromFlat()}
+el('faultEmail').addEventListener('change',syncFaultFromEmail);
+el('byt').addEventListener('change',()=>{if(selectedFaultMode()==='byt')syncFaultFromFlat()});
+document.querySelectorAll('input[name="faultIdentityMode"]').forEach(r=>r.addEventListener('change',applyFaultMode));
 async function loadFaults(){
   try{
     const data=await api('/rest/v1/rpc/prehled_zavad',{method:'POST',body:'{}'});
@@ -474,7 +496,7 @@ el('faultForm').addEventListener('submit',async e=>{
   try{
     let photoUrl=null; const file=el('foto').files[0];
     if(file){try{photoUrl=await uploadPhoto(file)}catch(err){message(el('faultStatus'),'Fotografii se nepodařilo nahrát, závada bude uložena bez fotografie: '+err.message,false)}}
-    await api('/rest/v1/Zavady',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:session.user.id,byt:el('byt').value,popis,foto_url:photoUrl,stav:'Nova'})});
+    await api('/rest/v1/Zavady',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:session.user.id,identifikace_user_id:(faultUsers.find(u=>u.email===el('faultEmail').value)||{}).id||null,kontakt_email:el('faultEmail').value||session.user.email,byt:el('byt').value,popis,foto_url:photoUrl,stav:'Nova'})});
     message(el('faultStatus'),'Závada byla úspěšně uložena.'); el('popis').value=''; el('foto').value=''; await loadFaults();
   }catch(err){message(el('faultStatus'),'Závadu se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=!session;btn.textContent='Odeslat závadu'}
 });
@@ -486,7 +508,7 @@ el('faultForm').addEventListener('submit',async e=>{
     }catch(err){console.warn('Obnovení relace:',err.message)}
   }
   renderAuth();
-  await Promise.allSettled([loadFaults(),loadBoard(),loadPolls(),loadBoardMembers(),loadPortalAdmins()]);
+  await Promise.allSettled([loadFaults(),loadBoard(),loadPolls(),loadBoardMembers(),loadPortalAdmins(),loadFaultUsers()]);
   handleRecoveryLink();
 })();
 </script>
