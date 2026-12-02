@@ -40,6 +40,11 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 .poll-list{display:grid;gap:14px}.poll-card{border:1px solid var(--border);border-left:5px solid #8a65b5;border-radius:16px;padding:17px;background:var(--card)}
 .poll-card.closed{opacity:.82;border-left-color:#8b9297}.poll-card h4{margin:0 0 7px}.poll-options{display:grid;gap:9px;margin:14px 0}.poll-option{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--border);border-radius:11px;cursor:pointer}.poll-option:hover{border-color:var(--orange)}.poll-option input{width:auto;margin-top:3px}.poll-result{margin:10px 0}.poll-result-head{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}.poll-bar{height:10px;background:#eceff1;border-radius:999px;overflow:hidden;margin-top:5px}.poll-bar span{display:block;height:100%;background:linear-gradient(90deg,#8a65b5,var(--orange));border-radius:999px}.poll-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.poll-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.poll-admin{border:2px dashed #bea9d5}.option-builder{display:grid;gap:8px}.option-row{display:flex;gap:8px}.option-row input{flex:1}.option-row button{width:auto;background:#777}.poll-login{padding:18px;text-align:center;border:1px dashed var(--border);border-radius:14px;color:var(--muted)}
 
+
+/* Profil uzivatele a sprava hesla */
+.profile-trigger{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);padding:7px 11px}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#f2ded4;border:2px solid rgba(255,255,255,.8);display:grid;place-items:center;color:#774936;font-weight:800;flex:0 0 auto}.avatar.large{width:96px;height:96px;border-color:var(--orange);font-size:1.55rem}.avatar-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.profile-summary{line-height:1.45}.profile-summary strong{display:block}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.readonly{background:#f1f3f4!important;color:#666!important}.secondary{background:#6f7479}.danger{background:#a83d35}.text-button{background:transparent;color:var(--orange);padding:5px 0;text-align:left;width:auto}.modal-card.wide{width:min(650px,100%);max-height:90vh;overflow:auto}.password-rules{font-size:.86rem;color:var(--muted);margin:0}.profile-actions{display:flex;gap:9px;flex-wrap:wrap}.profile-actions button{width:auto}.login-links{display:flex;justify-content:flex-end;margin-top:-3px}.auth-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.profile-grid{grid-template-columns:1fr}.profile-trigger .auth-name{display:none}.avatar-wrap{justify-content:center;text-align:center}.profile-actions button{width:100%}}
+
 @media (prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
@@ -72,11 +77,15 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
+<div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
+<div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modal-card"><div class="modal-head"><h3 id="passwordTitle">Změnit heslo</h3><button class="close" id="closePassword" type="button">×</button></div><form id="passwordForm" class="form-grid"><label>Nové heslo<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required></label><label>Nové heslo znovu<input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="10" required></label><p class="password-rules">Použijte alespoň 10 znaků. Doporučená je kombinace slov, čísla a speciálního znaku.</p><button type="submit">Uložit nové heslo</button><div id="passwordStatus" class="status" role="status"></div></form></div></div>
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="modal-card wide"><div class="modal-head"><h3 id="profileTitle">Můj profil</h3><button class="close" id="closeProfile" type="button">×</button></div><div class="avatar-wrap"><div id="profileAvatarPreview" class="avatar large">SVJ</div><div class="profile-summary"><strong id="profileSummaryName">Uživatel portálu</strong><span id="profileSummaryEmail" class="muted"></span><br><span id="profileSummaryRole" class="badge"></span></div></div><form id="profileForm" class="form-grid" style="margin-top:18px"><div class="profile-grid"><label>Zobrazované jméno<input id="profileName" maxlength="80" placeholder="Např. Jan Novák"></label><label>Telefon<input id="profilePhone" type="tel" maxlength="30" placeholder="Např. +420 777 123 456"></label></div><div class="profile-grid"><label>E-mail<input id="profileEmail" class="readonly" readonly></label><label>Byt<input id="profileFlat" class="readonly" readonly></label></div><label>Profilová fotografie<input id="profileAvatarFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label><input id="profileNotifications" type="checkbox" style="width:auto"> Chci dostávat důležitá e-mailová upozornění</label><button type="submit">Uložit profil</button><div id="profileStatus" class="status" role="status"></div></form><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><div class="profile-actions"><button id="openPasswordFromProfile" type="button">Změnit heslo</button><button id="profileLogout" class="secondary" type="button">Odhlásit se</button></div></div></div>
 <script>
 const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
+const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -103,9 +112,24 @@ async function api(path,options={}){
 }
 function openLogin(){el('loginModal').classList.add('open');el('email').focus()}
 function closeLogin(){el('loginModal').classList.remove('open')}
+
+function openModal(id){el(id).classList.add('open')}
+function closeModal(id){el(id).classList.remove('open')}
+function initials(name,email){const source=(name||email||'SVJ').trim();const parts=source.split(/\s+/).filter(Boolean);return (parts.length>1?parts[0][0]+parts[parts.length-1][0]:source.slice(0,2)).toUpperCase()}
+function avatarHtml(url,name,email,large=false){return url?`<img class="avatar${large?' large':''}" src="${escapeHtml(url)}" alt="Profilová fotografie">`:`<span class="avatar${large?' large':''}">${escapeHtml(initials(name,email))}</span>`}
+
 el('openLogin').addEventListener('click',openLogin);
 el('closeLogin').addEventListener('click',closeLogin);
 el('loginModal').addEventListener('click',e=>{if(e.target===el('loginModal'))closeLogin()});
+
+el('forgotPassword').addEventListener('click',()=>{closeLogin();el('resetEmail').value=el('email').value;openModal('resetRequestModal')});
+el('closeResetRequest').addEventListener('click',()=>closeModal('resetRequestModal'));
+el('closePassword').addEventListener('click',()=>closeModal('passwordModal'));
+el('closeProfile').addEventListener('click',()=>closeModal('profileModal'));
+['resetRequestModal','passwordModal','profileModal'].forEach(id=>el(id).addEventListener('click',e=>{if(e.target===el(id))closeModal(id)}));
+el('openPasswordFromProfile').addEventListener('click',()=>{closeModal('profileModal');openModal('passwordModal')});
+el('profileLogout').addEventListener('click',logoutUser);
+
 el('darkToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');storageSet('svj-dark',String(document.body.classList.contains('dark')))});
 if(storageGet('svj-dark')==='true')document.body.classList.add('dark');
 
@@ -113,12 +137,16 @@ function createSnow(){const layer=el('snowLayer');if(!layer||window.matchMedia('
 createSnow();
 
 
+function logoutUser(){saveSession(null);currentProfile=null;closeModal('profileModal');renderAuth();loadFaults();loadBoard();loadPolls()}
 function renderAuth(){
   const user=session?.user;
   if(user){
-    el('authArea').innerHTML=`<div class="user-panel"><span>${escapeHtml(user.email)}</span><button class="logout" id="logoutBtn">Odhlásit</button></div>`;
-    el('submitFault').disabled=false; loadProfile();
-    el('logoutBtn').onclick=()=>{saveSession(null);currentProfile=null;renderAuth();loadFaults();loadBoard();loadPolls()};
+    const name=currentProfile?.zobrazovane_jmeno||user.email;
+    const avatar=currentProfile?.avatar_url||'';
+    el('authArea').innerHTML=`<div class="user-panel"><button class="profile-trigger" id="openProfile" type="button">${avatarHtml(avatar,name,user.email)}<span class="auth-name">${escapeHtml(name)}</span></button><button class="logout" id="logoutBtn">Odhlásit</button></div>`;
+    el('submitFault').disabled=false; if(!currentProfile)loadProfile();
+    el('logoutBtn').onclick=logoutUser;
+    el('openProfile').onclick=openProfile;
   }else{
     el('authArea').innerHTML='<button class="auth-button" id="openLogin">👤 Přihlášení</button>';
     el('authArea').querySelector('button').onclick=openLogin;
@@ -133,10 +161,37 @@ el('loginForm').addEventListener('submit',async e=>{
   }catch(err){message(el('loginStatus'),'Přihlášení se nezdařilo: '+err.message,false)}finally{button.disabled=false}
 });
 
+
+async function openProfile(){
+  if(!session?.user)return;
+  if(!currentProfile)await loadProfile();
+  const p=currentProfile||{};
+  el('profileName').value=p.zobrazovane_jmeno||'';el('profilePhone').value=p.telefon||'';el('profileEmail').value=session.user.email||p.email||'';el('profileFlat').value=p.byt||'Nepřiřazen';el('profileNotifications').checked=p.email_upozorneni!==false;
+  el('profileSummaryName').textContent=p.zobrazovane_jmeno||'Uživatel portálu';el('profileSummaryEmail').textContent=session.user.email||'';el('profileSummaryRole').textContent=p.role==='admin'?'Administrátor':p.role==='vybor'?'Člen výboru':'Vlastník';
+  el('profileAvatarPreview').outerHTML=avatarHtml(p.avatar_url,p.zobrazovane_jmeno,session.user.email,true).replace(/^<(img|span)/,m=>m).replace('class="avatar large"','id="profileAvatarPreview" class="avatar large"');
+  openModal('profileModal');
+}
+async function uploadAvatar(file){
+  if(!file)return currentProfile?.avatar_url||null;if(file.size>3*1024*1024)throw new Error('Profilová fotografie může mít maximálně 3 MB.');
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase();const path=`${session.user.id}/avatar-${Date.now()}.${ext}`;
+  await api('/storage/v1/object/Avatary/'+encodeURI(path),{method:'POST',body:file,json:false,headers:{'Content-Type':file.type||'application/octet-stream','x-upsert':'false'}});
+  return SUPABASE_URL+'/storage/v1/object/public/Avatary/'+path;
+}
+el('profileAvatarFile').addEventListener('change',()=>{const file=el('profileAvatarFile').files[0];if(file){const url=URL.createObjectURL(file);const preview=el('profileAvatarPreview');if(preview.tagName==='IMG')preview.src=url;else preview.outerHTML=`<img id="profileAvatarPreview" class="avatar large" src="${url}" alt="Náhled fotografie">`}});
+el('profileForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{const avatarUrl=await uploadAvatar(el('profileAvatarFile').files[0]);const data={zobrazovane_jmeno:el('profileName').value.trim()||null,telefon:el('profilePhone').value.trim()||null,avatar_url:avatarUrl,email_upozorneni:el('profileNotifications').checked};await api('/rest/v1/profiles?id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(data)});currentProfile={...(currentProfile||{}),...data};renderAuth();message(el('profileStatus'),'Profil byl úspěšně uložen.')}catch(err){message(el('profileStatus'),'Profil se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=false}});
+el('resetRequestForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;try{await api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:el('resetEmail').value.trim(),redirect_to:PORTAL_URL})});message(el('resetRequestStatus'),'Pokud účet existuje, odeslali jsme na e-mail odkaz pro nastavení nového hesla.')}catch(err){message(el('resetRequestStatus'),'Obnovovací e-mail se nepodařilo odeslat: '+err.message,false)}finally{btn.disabled=false}});
+el('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const one=el('newPassword').value,two=el('newPasswordAgain').value;if(one.length<10)return message(el('passwordStatus'),'Heslo musí mít alespoň 10 znaků.',false);if(one!==two)return message(el('passwordStatus'),'Zadaná hesla se neshodují.',false);if(session?.user?.email&&one.toLowerCase().includes(session.user.email.split('@')[0].toLowerCase()))return message(el('passwordStatus'),'Heslo nesmí obsahovat začátek vašeho e-mailu.',false);const btn=e.submitter;btn.disabled=true;try{await api('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:one})});message(el('passwordStatus'),'Heslo bylo změněno. Za chvíli budete odhlášeni.');setTimeout(()=>{closeModal('passwordModal');logoutUser();openLogin()},1200)}catch(err){message(el('passwordStatus'),'Heslo se nepodařilo změnit: '+err.message,false)}finally{btn.disabled=false}});
+async function handleRecoveryLink(){
+  const raw=location.hash.startsWith('#')?location.hash.slice(1):'';if(!raw)return;
+  const q=new URLSearchParams(raw);if(q.get('type')!=='recovery'||!q.get('access_token'))return;
+  const access_token=q.get('access_token'),refresh_token=q.get('refresh_token')||'',expires_in=Number(q.get('expires_in')||3600);
+  try{const response=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+access_token}});const user=await response.json();if(!response.ok)throw new Error(user.message||'Obnovovací odkaz není platný.');saveSession({access_token,refresh_token,expires_in,token_type:'bearer',user});history.replaceState(null,'',location.pathname+location.search);currentProfile=null;renderAuth();await loadProfile();openModal('passwordModal');message(el('passwordStatus'),'Odkaz byl ověřen. Nastavte si nové heslo.')}catch(err){openLogin();message(el('loginStatus'),'Obnovovací odkaz je neplatný nebo již vypršel: '+err.message,false)}
+}
+
 let currentProfile=null;
 async function loadProfile(){
   if(!session?.user?.id)return;
-  try{const rows=await api('/rest/v1/profiles?id=eq.'+encodeURIComponent(session.user.id)+'&select=id,email,byt,role');currentProfile=rows?.[0]||null;if(currentProfile&&['vybor','admin'].includes(currentProfile.role)){el('boardAdmin').classList.remove('hidden');el('pollAdmin').classList.remove('hidden')}else{el('boardAdmin').classList.add('hidden');el('pollAdmin').classList.add('hidden')}}catch(err){console.warn('Profil:',err.message)}
+  try{const rows=await api('/rest/v1/profiles?id=eq.'+encodeURIComponent(session.user.id)+'&select=*');currentProfile=rows?.[0]||null;renderAuth();if(currentProfile&&['vybor','admin'].includes(currentProfile.role)){el('boardAdmin').classList.remove('hidden');el('pollAdmin').classList.remove('hidden')}else{el('boardAdmin').classList.add('hidden');el('pollAdmin').classList.add('hidden')}}catch(err){console.warn('Profil:',err.message)}
 }
 function boardCard(p){const category=escapeHtml(p.kategorie||'Ostatni');const file=p.soubor_url||'';const isImg=/\.(jpe?g|png|webp)(\?|$)/i.test(file);return `<article class="board-post" data-category="${category}"><div class="board-meta"><span class="chip">${category}</span><span class="chip">Vchod ${escapeHtml(p.vchod||'Oba')}</span>${p.dulezite?'<span class="chip">⚠️ Důležité</span>':''}</div><h4>${escapeHtml(p.nadpis||'Bez názvu')}</h4><p>${escapeHtml(p.obsah||'').replace(/\n/g,'<br>')}</p>${isImg?`<img class="board-media" src="${escapeHtml(file)}" alt="Příloha k oznámení">`:file?`<a class="board-link" href="${escapeHtml(file)}" target="_blank" rel="noopener">📎 Otevřít přílohu</a>`:''}<div class="muted">${p.created_at?new Date(p.created_at).toLocaleDateString('cs-CZ'):''}${p.platnost_do?' • platí do '+new Date(p.platnost_do).toLocaleDateString('cs-CZ'):''}</div></article>`}
 async function loadBoard(){
@@ -221,7 +276,7 @@ el('faultForm').addEventListener('submit',async e=>{
     message(el('faultStatus'),'Závada byla úspěšně uložena.'); el('popis').value=''; el('foto').value=''; await loadFaults();
   }catch(err){message(el('faultStatus'),'Závadu se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=!session;btn.textContent='Odeslat závadu'}
 });
-renderAuth(); loadFaults(); loadBoard(); loadPolls();
+renderAuth(); loadFaults(); loadBoard(); loadPolls(); handleRecoveryLink();
 </script>
 </body>
 </html>
