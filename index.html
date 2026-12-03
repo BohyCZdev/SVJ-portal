@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.8.0">
+<meta name="svj-app-version" content="6.8.1a">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -100,6 +100,11 @@ body.app-tabs .app-page{display:none!important}body.app-tabs .app-page.active{di
 @media(min-width:900px){.bottom-nav{display:none}.more-menu{display:none!important}.nav{top:0;z-index:20}.container{padding-bottom:25px}}
 body.dark .more-menu{background:var(--card)}body.dark .page-admin-link{background:var(--card);color:var(--text)}
 
+
+/* Verze 6.8.1a - navigace a archiv E-Nástěnky */
+@media(min-width:900px){.nav{gap:9px;padding:11px 8px}.nav a{font-size:1.04rem;padding:8px 9px}}
+.board-admin-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.board-archive{width:auto;background:#6f7479}.board-restore{width:auto;background:#477ba1}.board-archive-label{background:#60686e;color:#fff}.board-archive-title{grid-column:1/-1;margin:4px 0;color:var(--muted)}
+
 /* Kompletní tmavý režim */
 body.winter.dark{--light:#171a1d;--card:#252a2e;--text:#f2f4f5;--muted:#b7c0c6;--border:#454c51;--orange:#e09a78;--orange2:#b96f50;--grey:#6f7479;--ok:#70bf73;--bad:#ff8a80}
 body.dark{background:var(--light);color:var(--text);color-scheme:dark}
@@ -143,20 +148,20 @@ body.dark hr{border-top-color:var(--border)!important}
 
 </style>
 </head>
-<body class="winter" data-app-version="6.8.0">
+<body class="winter" data-app-version="6.8.1a">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
 </header>
 <div class="hero" id="hero"><div class="snow-layer" id="snowLayer" aria-hidden="true"></div><span>❄️ Zimní portál SVJ 1233 / 1234</span></div>
-<nav class="nav" aria-label="Hlavní navigace"><a href="#prehled" data-route="prehled">Přehled</a><a href="#nastenka" data-route="nastenka">E‑Nástěnka</a><a href="#opravy" data-route="opravy">Závady / opravy</a><a href="#ankety" data-route="ankety">Ankety</a><a href="#dokumenty" data-route="dokumenty">Dokumenty</a><a href="#fond-oprav" data-route="fond-oprav">Fond oprav</a><a href="#revize" data-route="revize">Revize</a><a href="#kontakty" data-route="kontakty">Kontakty</a><a href="#sprava" data-route="sprava" id="adminNavLink" class="hidden">Správa</a><a id="darkToggle">🌙 Režim</a></nav>
+<nav class="nav" aria-label="Hlavní navigace"><a href="#prehled" data-route="prehled">🏠 Přehled</a><a href="#nastenka" data-route="nastenka">📌 E‑Nástěnka</a><a href="#opravy" data-route="opravy">🔧 Závady / opravy</a><a href="#ankety" data-route="ankety">🗳 Ankety</a><a href="#dokumenty" data-route="dokumenty">📄 Dokumenty</a><a href="#fond-oprav" data-route="fond-oprav">💰 Fond oprav</a><a href="#revize" data-route="revize">📅 Revize</a><a href="#kontakty" data-route="kontakty">👥 Kontakty</a><a href="#sprava" data-route="sprava" id="adminNavLink" class="hidden">⚙️ Správa</a><a id="darkToggle">🌙 Režim</a></nav>
 <main class="container" id="appMain"><div id="page-prehled" class="app-page" data-page="prehled"><div class="app-page-title"><h2>🏠 Přehled</h2></div><div class="page-dashboard-grid">
 <section id="dashboard"><h3>Dashboard</h3><div class="dashboard"><div class="card metric"><h2>24</h2>Bytů</div><div class="card metric"><h2>2</h2>Vchody</div><div class="card metric"><h2 id="faultCount">–</h2>Aktivní závady / opravy</div><div class="card metric"><h2 id="boardCount">–</h2>Aktuality</div><div class="card metric"><h2 id="pollCount">–</h2>Aktivní ankety</div></div></section>
 <section class="fault-cost-dashboard" aria-label="Náklady na opravy"><div class="cost-card"><strong id="costTotal">–</strong><span>Náklady celkem</span></div><div class="cost-card"><strong id="costYear">–</strong><span>Posledních 12 měsíců</span></div><div class="cost-card"><strong id="costMonth">–</strong><span>Posledních 30 dní</span></div></section>
 <div class="card"><h3>Rychlé akce</h3><div class="tiles"><a class="tile" href="#opravy" data-route="opravy">🔧 Závady / opravy</a><a class="tile" href="#nastenka" data-route="nastenka">📌 E-Nástěnka</a><a class="tile" href="#ankety" data-route="ankety">🗳 Ankety</a><a class="tile" href="#dokumenty" data-route="dokumenty">📄 Dokumenty</a></div></div>
 </div></div><div id="page-nastenka" class="app-page" data-page="nastenka"><div class="app-page-title"><h2>📌 E‑Nástěnka</h2></div><div class="notice-strip" id="importantNotice"></div>
 <section class="card season-note"><div class="season-icon">❄️</div><div><h3 style="margin:0 0 5px">Zimní informace</h3><span class="muted">Sledujte odstávky, revize, zimní údržbu a aktuální upozornění pro oba vchody.</span></div></section>
-<section class="card" id="nastenka"><div class="board-toolbar"><div><h3 style="margin:0">📌 E-Nástěnka</h3><p class="muted">Aktuality, zajímavosti a upozornění pro SVJ 1233 / 1234.</p></div><button type="button" id="showAllBoard">Zobrazit vše</button></div><div id="boardPreview" class="board-preview"><p class="muted">Načítám nástěnku…</p></div><div id="boardAll" class="board-grid hidden"></div></section>
+<section class="card" id="nastenka"><div class="board-toolbar"><div><h3 style="margin:0">📌 E-Nástěnka</h3><p class="muted">Aktuality, zajímavosti a upozornění pro SVJ 1233 / 1234.</p></div><button type="button" id="showAllBoard">Zobrazit archiv</button></div><div id="boardPreview" class="board-preview"><p class="muted">Načítám nástěnku…</p></div><div id="boardAll" class="board-grid hidden"></div></section>
 <section class="card admin-board hidden" id="boardAdmin"><h3>➕ Přidat příspěvek na E-Nástěnku</h3><form id="boardForm" class="form-grid"><div class="form-row"><label>Nadpis<input id="boardTitle" maxlength="120" required></label><label>Kategorie<select id="boardCategory"><option>Dulezite</option><option>Opravy</option><option>Informace</option><option>Akce</option><option>Ostatni</option></select></label></div><label>Text<textarea id="boardContent" maxlength="3000" required></textarea></label><div class="form-row"><label>Vchod<select id="boardEntrance"><option>Oba</option><option>1233</option><option>1234</option></select></label><label>Platnost do<input id="boardValidTo" type="date"></label></div><label><input id="boardImportant" type="checkbox" style="width:auto"> Označit jako důležité</label><label>Obrázek nebo PDF (volitelné)<input id="boardFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label><button type="submit">Publikovat na nástěnku</button><div id="boardStatus" class="status" role="status"></div></form></section>
 </div><div id="page-ankety" class="app-page" data-page="ankety"><div class="app-page-title"><h2>🗳 Ankety</h2></div><section class="card" id="ankety"><div class="board-toolbar"><div><h3 style="margin:0">🗳 Nezávazné ankety</h3><p class="muted">Jeden přihlášený uživatel může v každé anketě hlasovat právě jednou.</p></div></div><div id="pollList" class="poll-list"><div class="poll-login">Pro zobrazení anket se přihlaste.</div></div><div class="poll-history-panel"><div class="poll-history-toolbar"><button type="button" id="togglePollHistory" class="poll-history-button">Historie anket</button><input id="pollHistorySearch" class="hidden" type="search" placeholder="Hledat podle tématu, slova, roku nebo data…"></div><div id="pollHistoryList" class="poll-history-list hidden"></div></div></section>
 <section class="card poll-admin hidden" id="pollAdmin"><h3>➕ Vytvořit novou anketu</h3><form id="pollForm" class="form-grid"><label>Název ankety<input id="pollTitle" maxlength="180" required placeholder="Např. Barva výmalby společných prostor"></label><label>Popis<textarea id="pollDescription" maxlength="3000" placeholder="Krátké vysvětlení otázky"></textarea></label><div class="form-row"><label>Vchod<select id="pollEntrance"><option>Oba</option><option>1233</option><option>1234</option></select></label><label>Hlasování končí<input id="pollEnd" type="datetime-local" required></label></div><label><input id="pollResultsAfterVote" type="checkbox" style="width:auto" checked> Zobrazit výsledky po odhlasování</label><div><strong>Možnosti odpovědi</strong><div id="pollOptionBuilder" class="option-builder"></div><button id="addPollOption" type="button" style="margin-top:8px">＋ Přidat možnost</button></div><button type="submit">Publikovat anketu</button><div id="pollAdminStatus" class="status" role="status"></div></form></section>
@@ -171,7 +176,7 @@ body.dark hr{border-top-color:var(--border)!important}
 </div><div id="page-sprava" class="app-page" data-page="sprava"><div class="app-page-title"><h2>⚙️ Správa portálu</h2></div><div class="page-admin-links"><a class="page-admin-link" href="#nastenka" data-route="nastenka">📌 Správa nástěnky</a><a class="page-admin-link" href="#ankety" data-route="ankety">🗳 Správa anket</a><a class="page-admin-link" href="#dokumenty" data-route="dokumenty">📄 Správa dokumentů</a><a class="page-admin-link" href="#fond-oprav" data-route="fond-oprav">💰 Aktualizace fondu</a><a class="page-admin-link" href="#opravy" data-route="opravy">🔧 Správa oprav</a></div><section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section></div>
 </main>
 <nav class="bottom-nav" aria-label="Mobilní navigace"><a href="#prehled" data-route="prehled">🏠<br>Přehled</a><a href="#nastenka" data-route="nastenka">📌<br>Nástěnka</a><a href="#opravy" data-route="opravy">🔧<br>Opravy</a><a href="#dokumenty" data-route="dokumenty">📄<br>Dokumenty</a><button type="button" class="bottom-more" id="openMoreMenu">☰<br>Více</button></nav><div id="moreMenu" class="more-menu hidden mobile-only"><a href="#ankety" data-route="ankety">🗳 Ankety</a><a href="#fond-oprav" data-route="fond-oprav">💰 Fond oprav</a><a href="#revize" data-route="revize">📅 Revize</a><a href="#kontakty" data-route="kontakty">👥 Kontakty</a><a href="#sprava" data-route="sprava" id="mobileAdminLink" class="hidden">⚙️ Správa</a><button type="button" id="mobileProfileBtn">👤 Můj profil</button><button type="button" id="mobileDarkBtn">🌙 Tmavý režim</button></div>
-<div class="version-badge">v6.8.0</div>
+<div class="version-badge">v6.8.1a</div>
 <div class="modal" id="faultEditModal" role="dialog" aria-modal="true" aria-labelledby="faultEditTitle"><div class="modal-card wide"><div class="modal-head"><h3 id="faultEditTitle">Upravit závadu</h3><button class="close" id="closeFaultEdit" type="button">×</button></div><form id="faultEditForm" class="form-grid"><input id="faultEditId" type="hidden"><div class="edit-fault-grid"><label>Stav<select id="faultEditStatus"><option value="Nova">Nová</option><option value="Prijata">Přijata</option><option value="Objednan servis">Objednán servis</option><option value="V reseni">V řešení</option><option value="Vyresena">Vyřešena</option><option value="Zamitnuta">Zamítnuta</option></select></label><label>Cena opravy v Kč<input id="faultEditPrice" type="number" min="0" step="0.01" placeholder="Vyplňte při uzavření"></label></div><label>Aktualizace / poznámka výboru<textarea id="faultEditNote" maxlength="2000" placeholder="Např. objednán servis, termín návštěvy, provedená oprava…"></textarea></label><label><input id="faultEditClose" type="checkbox" style="width:auto"> Uzavřít závadu jako vyřešenou</label><button type="submit">Uložit změny</button><div id="faultEditMessage" class="status" role="status"></div></form></div></div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
@@ -182,7 +187,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.8.0';
+const APP_VERSION='6.8.1a';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -384,9 +389,11 @@ function boardCard(p){
   const up=reactions.filter(r=>r.hodnota===1).length,down=reactions.filter(r=>r.hodnota===-1).length;
   const mine=reactions.find(r=>r.user_id===session?.user?.id)?.hodnota||0;
   const comments=boardComments.filter(c=>Number(c.nastenka_id)===Number(p.id));
-  const social=session?.user?`<div class="reaction-row"><button type="button" class="reaction-btn ${mine===1?'active':''}" data-reaction="1">👍 <span>${up}</span></button><button type="button" class="reaction-btn ${mine===-1?'active':''}" data-reaction="-1">👎 <span>${down}</span></button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div>`:`<div class="reaction-row"><button class="reaction-btn" disabled>👍 ${up}</button><button class="reaction-btn" disabled>👎 ${down}</button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div><p class="social-login-note">Pro reakci nebo komentář se přihlaste.</p>`;
+  const archived=!!p.archivovano;
+    const adminControls=isBoardRole()?`<div class="board-admin-actions"><button type="button" class="${archived?'board-restore':'board-archive'}" data-board-archive="${p.id}" data-archive-value="${archived?'false':'true'}">${archived?'↩ Obnovit':'🗄 Archivovat'}</button></div>`:'';
+    const social=session?.user?`<div class="reaction-row"><button type="button" class="reaction-btn ${mine===1?'active':''}" data-reaction="1">👍 <span>${up}</span></button><button type="button" class="reaction-btn ${mine===-1?'active':''}" data-reaction="-1">👎 <span>${down}</span></button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div>`:`<div class="reaction-row"><button class="reaction-btn" disabled>👍 ${up}</button><button class="reaction-btn" disabled>👎 ${down}</button><button type="button" class="comment-toggle">💬 Komentáře (${comments.length})</button></div><p class="social-login-note">Pro reakci nebo komentář se přihlaste.</p>`;
   const thread=`<div class="comment-thread hidden"><div class="comment-items">${comments.length?comments.map(c=>`<div class="comment-item" data-comment-id="${c.id}"><div class="comment-head"><strong>${escapeHtml(c.autor_jmeno||'Uživatel SVJ')}</strong><span class="muted">${new Date(c.created_at).toLocaleString('cs-CZ')}</span></div><p class="comment-text">${formatMentions(c.obsah)}</p>${c.user_id===session?.user?.id?`<div class="comment-actions"><button type="button" class="comment-action edit-comment">✏️ Upravit</button><button type="button" class="comment-action delete delete-comment">🗑 Smazat</button></div>`:''}</div>`).join(''):'<p class="muted">Zatím bez komentářů.</p>'}</div>${session?.user?`<form class="comment-form"><div class="mention-wrap"><input maxlength="500" required placeholder="Napište stručný názor… Použijte @ pro označení"><div class="mention-suggestions hidden"></div><p class="mention-help">Napište @ a začněte psát jméno.</p></div><button type="submit">Odeslat</button></form><div class="status comment-status"></div>`:''}</div>`;
-  return `<article class="board-post" data-post-id="${p.id}" data-category="${category}"><div class="board-meta"><span class="chip">${category}</span><span class="chip">Vchod ${escapeHtml(p.vchod||'Oba')}</span>${p.dulezite?'<span class="chip">⚠️ Důležité</span>':''}</div><h4>${escapeHtml(p.nadpis||'Bez názvu')}</h4><p>${escapeHtml(p.obsah||'').replace(/\n/g,'<br>')}</p>${isImg?`<img class="board-media" src="${escapeHtml(file)}" alt="Příloha k oznámení">`:file?`<a class="board-link" href="${escapeHtml(file)}" target="_blank" rel="noopener">📎 Otevřít přílohu</a>`:''}<div class="muted">${p.created_at?new Date(p.created_at).toLocaleDateString('cs-CZ'):''}${p.platnost_do?' • platí do '+new Date(p.platnost_do).toLocaleDateString('cs-CZ'):''}</div><div class="board-author">👤 Vložil/a: <strong>${escapeHtml(p.autor_jmeno||'Výbor SVJ')}</strong></div><div class="board-social">${social}${thread}</div></article>`
+  return `<article class="board-post" data-post-id="${p.id}" data-category="${category}"><div class="board-meta"><span class="chip">${category}</span><span class="chip">Vchod ${escapeHtml(p.vchod||'Oba')}</span>${p.dulezite?'<span class="chip">⚠️ Důležité</span>':''}${archived?'<span class="chip board-archive-label">Archiv</span>':''}</div><h4>${escapeHtml(p.nadpis||'Bez názvu')}</h4><p>${escapeHtml(p.obsah||'').replace(/\n/g,'<br>')}</p>${isImg?`<img class="board-media" src="${escapeHtml(file)}" alt="Příloha k oznámení">`:file?`<a class="board-link" href="${escapeHtml(file)}" target="_blank" rel="noopener">📎 Otevřít přílohu</a>`:''}<div class="muted">${p.created_at?new Date(p.created_at).toLocaleDateString('cs-CZ'):''}${p.platnost_do?' • platí do '+new Date(p.platnost_do).toLocaleDateString('cs-CZ'):''}</div><div class="board-author">👤 Vložil/a: <strong>${escapeHtml(p.autor_jmeno||'Výbor SVJ')}</strong></div><div class="board-social">${social}${thread}${adminControls}</div></article>`
 }
 function bindBoardSocial(root){
   root.querySelectorAll('.board-post').forEach(card=>{
@@ -415,6 +422,12 @@ function bindBoardSocial(root){
       try{await api('/rest/v1/nastenka_komentare?id=eq.'+commentId+'&user_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadBoard()}catch(err){alert('Komentář se nepodařilo smazat: '+err.message)}finally{button.disabled=false}
     }));
 
+
+      card.querySelectorAll('[data-board-archive]').forEach(button=>button.addEventListener('click',async()=>{
+        if(!isBoardRole())return;const id=Number(button.dataset.boardArchive),value=button.dataset.archiveValue==='true';button.disabled=true;
+        try{await api('/rest/v1/rpc/archivovat_prispevek',{method:'POST',body:JSON.stringify({p_id:id,p_archivovano:value})});await loadBoard()}
+        catch(err){alert('Příspěvek se nepodařilo '+(value?'archivovat':'obnovit')+': '+err.message)}finally{button.disabled=false}
+      }));
     const form=card.querySelector('.comment-form');
     if(form){
       const input=form.querySelector('input'),mentionBox=form.querySelector('.mention-suggestions');
@@ -428,19 +441,23 @@ function bindBoardSocial(root){
     }
   });
 }
-async function loadBoard(){
-  try{
-    const today=new Date().toISOString().slice(0,10);
-    boardPosts=await api('/rest/v1/rpc/nastenka_feed',{method:'POST',body:'{}'});
-    const ids=boardPosts.map(x=>x.id);
-    if(ids.length&&session?.access_token){const inIds='('+ids.join(',')+')';[boardReactions,boardComments]=await Promise.all([api('/rest/v1/nastenka_reakce?select=nastenka_id,user_id,hodnota&nastenka_id=in.'+inIds),api('/rest/v1/nastenka_komentare?select=id,nastenka_id,user_id,autor_jmeno,obsah,created_at,mentioned_user_ids&nastenka_id=in.'+inIds+'&order=created_at.asc')])}else{boardReactions=[];boardComments=[]}
-    el('boardCount').textContent=boardPosts.length;
-    el('boardPreview').innerHTML=boardPosts.length?boardPosts.slice(0,3).map(boardCard).join(''):'<div class="empty">Na nástěnce zatím nejsou žádné aktuální příspěvky.</div>';
-    el('boardAll').innerHTML=boardPosts.map(boardCard).join('');bindBoardSocial(el('boardPreview'));bindBoardSocial(el('boardAll'));
-    const important=boardPosts.find(x=>x.dulezite);if(important){el('importantNotice').style.display='block';el('importantNotice').innerHTML='<strong>⚠️ '+escapeHtml(important.nadpis)+'</strong><br>'+escapeHtml(important.obsah)}else el('importantNotice').style.display='none';
-  }catch(err){el('boardCount').textContent='0';el('boardPreview').innerHTML='<div class="empty">E-Nástěnku se nepodařilo načíst: '+escapeHtml(err.message)+'</div>'}
-}
-el('showAllBoard').addEventListener('click',()=>{el('boardAll').classList.toggle('hidden');el('showAllBoard').textContent=el('boardAll').classList.contains('hidden')?'Zobrazit vše':'Skrýt vše'});
+
+  let boardArchiveOpen=false;
+  async function loadBoard(){
+    try{
+      boardPosts=await api('/rest/v1/rpc/nastenka_feed',{method:'POST',body:'{}'});
+      const ids=boardPosts.map(x=>x.id);
+      if(ids.length&&session?.access_token){const inIds='('+ids.join(',')+')';[boardReactions,boardComments]=await Promise.all([api('/rest/v1/nastenka_reakce?select=nastenka_id,user_id,hodnota&nastenka_id=in.'+inIds),api('/rest/v1/nastenka_komentare?select=id,nastenka_id,user_id,autor_jmeno,obsah,created_at,mentioned_user_ids&nastenka_id=in.'+inIds+'&order=created_at.asc')])}else{boardReactions=[];boardComments=[]}
+      const active=boardPosts.filter(p=>!p.archivovano),archived=boardPosts.filter(p=>p.archivovano);
+      el('boardCount').textContent=active.length;
+      el('boardPreview').innerHTML=active.length?active.map(boardCard).join(''):'<div class="empty">Na nástěnce nejsou žádné aktuální příspěvky.</div>';
+      el('boardAll').innerHTML=archived.length?`<h4 class="board-archive-title">Archivované příspěvky (${archived.length})</h4>`+archived.map(boardCard).join(''):'<div class="empty">Archiv nástěnky je prázdný.</div>';
+      el('boardAll').classList.toggle('hidden',!boardArchiveOpen);el('showAllBoard').textContent=boardArchiveOpen?'Skrýt archiv':`Zobrazit archiv${archived.length?' ('+archived.length+')':''}`;
+      bindBoardSocial(el('boardPreview'));bindBoardSocial(el('boardAll'));
+      const important=active.find(x=>x.dulezite);if(important){el('importantNotice').style.display='block';el('importantNotice').innerHTML='<strong>⚠️ '+escapeHtml(important.nadpis)+'</strong><br>'+escapeHtml(important.obsah)}else el('importantNotice').style.display='none';
+    }catch(err){el('boardCount').textContent='0';el('boardPreview').innerHTML='<div class="empty">E-Nástěnku se nepodařilo načíst: '+escapeHtml(err.message)+'</div>'}
+  }
+  el('showAllBoard').addEventListener('click',()=>{boardArchiveOpen=!boardArchiveOpen;el('boardAll').classList.toggle('hidden',!boardArchiveOpen);const count=boardPosts.filter(p=>p.archivovano).length;el('showAllBoard').textContent=boardArchiveOpen?'Skrýt archiv':`Zobrazit archiv${count?' ('+count+')':''}`});
 async function uploadBoardFile(file){if(!file)return null;if(file.size>8*1024*1024)throw new Error('Příloha může mít maximálně 8 MB.');const ext=(file.name.split('.').pop()||'bin').toLowerCase();const uid=session?.user?.id||'user';const uuid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2));const path=`${uid}/${Date.now()}-${uuid}.${ext}`;await api('/storage/v1/object/Nastenka/'+encodeURI(path),{method:'POST',body:file,json:false,headers:{'Content-Type':file.type||'application/octet-stream','x-upsert':'false'}});return SUPABASE_URL+'/storage/v1/object/public/Nastenka/'+path}
 el('boardForm').addEventListener('submit',async e=>{e.preventDefault();if(!session?.access_token)return message(el('boardStatus'),'Nejdříve se přihlaste.',false);const btn=e.submitter;btn.disabled=true;try{const fileUrl=await uploadBoardFile(el('boardFile').files[0]);await api('/rest/v1/Nastenka',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({autor_id:session.user.id,nadpis:el('boardTitle').value.trim(),obsah:el('boardContent').value.trim(),kategorie:el('boardCategory').value,vchod:el('boardEntrance').value,dulezite:el('boardImportant').checked,platnost_do:el('boardValidTo').value||null,soubor_url:fileUrl,publikovano:true})});message(el('boardStatus'),'Příspěvek byl publikován.');el('boardForm').reset();await loadBoard()}catch(err){message(el('boardStatus'),'Publikování se nezdařilo: '+err.message,false)}finally{btn.disabled=false}});
 
