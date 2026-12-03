@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.7.4h">
+<meta name="svj-app-version" content="6.7.4h1">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -90,7 +90,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="winter" data-app-version="6.7.4h">
+<body class="winter" data-app-version="6.7.4h1">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -118,7 +118,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady / opravy</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.7.4h</div>
+<div class="version-badge">v6.7.4h1</div>
 <div class="modal" id="faultEditModal" role="dialog" aria-modal="true" aria-labelledby="faultEditTitle"><div class="modal-card wide"><div class="modal-head"><h3 id="faultEditTitle">Upravit závadu</h3><button class="close" id="closeFaultEdit" type="button">×</button></div><form id="faultEditForm" class="form-grid"><input id="faultEditId" type="hidden"><div class="edit-fault-grid"><label>Stav<select id="faultEditStatus"><option value="Nova">Nová</option><option value="Prijata">Přijata</option><option value="Objednan servis">Objednán servis</option><option value="V reseni">V řešení</option><option value="Vyresena">Vyřešena</option><option value="Zamitnuta">Zamítnuta</option></select></label><label>Cena opravy v Kč<input id="faultEditPrice" type="number" min="0" step="0.01" placeholder="Vyplňte při uzavření"></label></div><label>Aktualizace / poznámka výboru<textarea id="faultEditNote" maxlength="2000" placeholder="Např. objednán servis, termín návštěvy, provedená oprava…"></textarea></label><label><input id="faultEditClose" type="checkbox" style="width:auto"> Uzavřít závadu jako vyřešenou</label><button type="submit">Uložit změny</button><div id="faultEditMessage" class="status" role="status"></div></form></div></div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
@@ -129,7 +129,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.7.4h';
+const APP_VERSION='6.7.4h1';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -187,10 +187,16 @@ async function refreshSession(){
 async function api(path,options={},retry=true){
   const request=()=>fetch(SUPABASE_URL+path,{...options,headers:{...authHeaders(options.json!==false),...(options.headers||{})}});
   let response=await request();
-  if(response.status===401&&retry&&session?.refresh_token&&!path.startsWith('/auth/v1/token')){
-    try{await refreshSession();response=await request()}catch(refreshError){saveSession(null);currentProfile=null;renderAuth();throw refreshError}
+  let text=await response.text();let data=null;try{data=text?JSON.parse(text):null}catch{data=text}
+  const errorMessage=String(data?.msg||data?.message||data?.error_description||'');
+  const tokenExpired=response.status===401||/jwt expired|exp claim timestamp check failed|token.*expired/i.test(errorMessage);
+  if(tokenExpired&&retry&&session?.refresh_token&&!path.startsWith('/auth/v1/token')){
+    try{
+      await refreshSession();
+      response=await request();
+      text=await response.text();data=null;try{data=text?JSON.parse(text):null}catch{data=text}
+    }catch(refreshError){saveSession(null);currentProfile=null;renderAuth();throw refreshError}
   }
-  const text=await response.text();let data=null;try{data=text?JSON.parse(text):null}catch{data=text}
   if(!response.ok)throw new Error(data?.msg||data?.message||data?.error_description||('HTTP '+response.status));
   return data;
 }
@@ -536,7 +542,7 @@ function bindDocumentActions(){
 function editDocument(id){const d=documentsCache.find(x=>Number(x.id)===Number(id));if(!d||!isBoardRole())return;el('documentId').value=d.id;el('documentOldPath').value=d.cesta_souboru;el('documentTitle').value=d.nazev;el('documentCategory').value=d.kategorie;el('documentDate').value=d.datum_dokumentu;el('documentVisibility').value=d.viditelnost;el('documentDescription').value=d.popis||'';el('documentFile').value='';el('documentSubmit').textContent='Uložit změny';el('documentCancel').classList.remove('hidden');el('documentsAdmin').scrollIntoView({behavior:'smooth',block:'center'})}
 function resetDocumentForm(){el('documentForm').reset();el('documentId').value='';el('documentOldPath').value='';el('documentDate').value=new Date().toISOString().slice(0,10);el('documentSubmit').textContent='Uložit dokument';el('documentCancel').classList.add('hidden');el('documentStatus').className='status';el('documentStatus').textContent=''}
 async function deleteDocument(id){if(!isBoardRole()||!confirm('Opravdu odstranit dokument? Tuto akci nelze vrátit.'))return;try{await api('/rest/v1/rpc/smazat_dokument',{method:'POST',body:JSON.stringify({p_id:id})});await loadDocuments()}catch(err){alert('Dokument se nepodařilo odstranit: '+err.message)}}
-async function uploadDocument(file){if(!file)return null;if(file.type!=='application/pdf')throw new Error('Povolen je pouze PDF soubor.');if(file.size>20*1024*1024)throw new Error('Soubor může mít maximálně 20 MB.');const safe=file.name.replace(/[^a-zA-Z0-9._-]+/g,'-');const path=`${session.user.id}/${Date.now()}-${safe}`;await api('/storage/v1/object/Dokumenty/'+encodeURI(path),{method:'POST',body:file,json:false,headers:{'Content-Type':'application/pdf','x-upsert':'false'}});return {path,name:file.name,size:file.size}}
+async function uploadDocument(file){if(!file)return null;if(file.type!=='application/pdf')throw new Error('Povolen je pouze PDF soubor.');if(file.size>20*1024*1024)throw new Error('Soubor může mít maximálně 20 MB.');await refreshSession();const safe=file.name.replace(/[^a-zA-Z0-9._-]+/g,'-');const path=`${session.user.id}/${Date.now()}-${safe}`;await api('/storage/v1/object/Dokumenty/'+encodeURI(path),{method:'POST',body:file,json:false,headers:{'Content-Type':'application/pdf','x-upsert':'false'}});return {path,name:file.name,size:file.size}}
 el('docsSearch').addEventListener('input',renderDocuments);el('docsCategoryFilter').addEventListener('change',renderDocuments);el('docsSort').addEventListener('change',renderDocuments);el('documentCancel').addEventListener('click',resetDocumentForm);el('documentDate').value=new Date().toISOString().slice(0,10);
 el('documentForm').addEventListener('submit',async e=>{e.preventDefault();if(!isBoardRole())return message(el('documentStatus'),'Dokumenty může spravovat pouze výbor nebo administrátor.',false);const id=el('documentId').value,file=el('documentFile').files[0];if(!id&&!file)return message(el('documentStatus'),'Vyberte PDF soubor.',false);const btn=e.submitter;btn.disabled=true;let uploaded=null;try{if(file)uploaded=await uploadDocument(file);await api('/rest/v1/rpc/ulozit_dokument',{method:'POST',body:JSON.stringify({p_id:id?Number(id):null,p_nazev:el('documentTitle').value.trim(),p_kategorie:el('documentCategory').value,p_datum:el('documentDate').value,p_popis:el('documentDescription').value.trim()||null,p_viditelnost:el('documentVisibility').value,p_cesta:uploaded?.path||el('documentOldPath').value,p_nazev_souboru:uploaded?.name||null,p_velikost:uploaded?.size||null})});message(el('documentStatus'),'Dokument byl uložen.');resetDocumentForm();await loadDocuments()}catch(err){message(el('documentStatus'),'Dokument se nepodařilo uložit: '+err.message,false)}finally{btn.disabled=false}});
 
