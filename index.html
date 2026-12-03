@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="svj-app-version" content="6.7.4h1">
+<meta name="svj-app-version" content="6.7.4h2">
 <title>SVJ 1233 / 1234</title>
 <style>
 :root{--orange:#d88967;--orange2:#efaa86;--grey:#6f7479;--light:#f5f4f2;--card:#fff;--text:#292929;--muted:#6b6b6b;--border:#ddd;--ok:#2e7d32;--bad:#b3261e}
@@ -88,9 +88,51 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 @media (prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 
 @media(max-width:600px){.header-top{padding:14px}.header-top p{font-size:.86rem}.hero{height:220px}.nav{justify-content:flex-start}.container{padding:12px}.card{padding:15px}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.auth-button{font-size:.85rem;padding:9px}.form-row{grid-template-columns:1fr}.board-preview,.board-grid{grid-template-columns:1fr}}
+
+/* Kompletní tmavý režim */
+body.winter.dark{--light:#171a1d;--card:#252a2e;--text:#f2f4f5;--muted:#b7c0c6;--border:#454c51;--orange:#e09a78;--orange2:#b96f50;--grey:#6f7479;--ok:#70bf73;--bad:#ff8a80}
+body.dark{background:var(--light);color:var(--text);color-scheme:dark}
+body.dark .header-top{background:#24292d}
+body.dark .nav,body.dark .bottom-nav{background:#202428;border-color:var(--border)}
+body.dark .nav a,body.dark .bottom-nav a{color:var(--muted)}
+body.dark .card,body.dark .modal-card,body.dark .board-post,body.dark .poll-card,body.dark .member-card,body.dark .document-card,body.dark .fund-chart-wrap{background:var(--card);color:var(--text)}
+body.dark .metric,body.dark .cost-card,body.dark .fund-metric{background:linear-gradient(135deg,#31373b,#252a2e);color:var(--text)}
+body.dark .tile{background:linear-gradient(135deg,#a85f42,#d88967);color:#fff}
+body.dark input,body.dark select,body.dark textarea{background:#1d2124;color:var(--text);border-color:var(--border)}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#8f999f}
+body.dark .readonly,body.dark .field-locked{background:#30363a!important;color:#b9c1c6!important}
+body.dark .chip,body.dark .badge{background:#363d42;color:#e6eaed}
+body.dark .notice-strip{background:linear-gradient(90deg,#2c3b43,#3b302b);border-color:#4b575d;color:var(--text)}
+body.dark .season-note{background:linear-gradient(135deg,#2b3940,#392f2b)}
+body.dark .reaction-btn,body.dark .fund-period button{background:#343a3f;color:#e1e5e8;border-color:var(--border)}
+body.dark .reaction-btn.active,body.dark .fund-period button.active{background:#a85f42;color:#fff;border-color:#d88967}
+body.dark .comment-toggle,body.dark .text-button,body.dark .board-link{color:#efa98a}
+body.dark .comment-item,body.dark .fault-note,body.dark .fund-explainer{background:#30363a;color:var(--text)}
+body.dark .fault-id-box{background:rgba(224,154,120,.08)}
+body.dark .portal-admin{background:#252a2e}
+body.dark .docs-admin,body.dark .fund-admin,body.dark .poll-admin,body.dark .admin-board{background:#21262a}
+body.dark .empty{color:var(--muted);border-color:#596168}
+body.dark .status.ok{background:#183c25;color:#a8deb4}
+body.dark .status.bad{background:#4b2020;color:#ffb4ad}
+body.dark .fund-warning{background:#443b1d;color:#ffe59a;border-color:#76662b}
+body.dark .fund-grid-line{stroke:#465058}
+body.dark .fund-axis-text{fill:#b7c0c6}
+body.dark .fund-point{stroke:#252a2e}
+body.dark .fund-area{fill:rgba(224,154,120,.16)}
+body.dark .doc{background:#34302e;color:var(--text)}
+body.dark .document-card.private{border-left-color:#b690db}
+body.dark .mention-suggestions{background:#252a2e;border-color:var(--border)}
+body.dark .mention-item{color:var(--text)}
+body.dark .mention-item:hover,body.dark .mention-item:focus{background:#3d302b;color:#ffc6ab}
+body.dark .mention-tag{background:#45375a;color:#dabdf6}
+body.dark .poll-bar{background:#41484d}
+body.dark .version-badge{background:rgba(0,0,0,.72)}
+body.dark .hero{border-bottom-color:#51585d}
+body.dark hr{border-top-color:var(--border)!important}
+
 </style>
 </head>
-<body class="winter" data-app-version="6.7.4h1">
+<body class="winter" data-app-version="6.7.4h2">
 <header class="header-top">
   <div><h1>🏢 SVJ 1233 / 1234</h1><p>24 bytů • 2 vchody • Portál vlastníků</p></div>
   <div id="authArea"><button class="auth-button" id="openLogin">👤 Přihlášení</button></div>
@@ -118,7 +160,7 @@ body.winter{--light:#eef3f6;--card:#fff;--border:#d7e2e8}
 <section class="card" id="ai"><h3>🤖 AI Asistent SVJ</h3><input placeholder="Kdy proběhla poslední revize elektro?" disabled><p class="muted">AI asistent zatím není napojený na dokumenty.</p></section>
 </main>
 <nav class="bottom-nav"><a href="#dashboard">🏠<br>Domů</a><a href="#zavady">🔧<br>Závady / opravy</a><a href="#nastenka">📌<br>Nástěnka</a><a href="#ankety">🗳<br>Ankety</a></nav>
-<div class="version-badge">v6.7.4h1</div>
+<div class="version-badge">v6.7.4h2</div>
 <div class="modal" id="faultEditModal" role="dialog" aria-modal="true" aria-labelledby="faultEditTitle"><div class="modal-card wide"><div class="modal-head"><h3 id="faultEditTitle">Upravit závadu</h3><button class="close" id="closeFaultEdit" type="button">×</button></div><form id="faultEditForm" class="form-grid"><input id="faultEditId" type="hidden"><div class="edit-fault-grid"><label>Stav<select id="faultEditStatus"><option value="Nova">Nová</option><option value="Prijata">Přijata</option><option value="Objednan servis">Objednán servis</option><option value="V reseni">V řešení</option><option value="Vyresena">Vyřešena</option><option value="Zamitnuta">Zamítnuta</option></select></label><label>Cena opravy v Kč<input id="faultEditPrice" type="number" min="0" step="0.01" placeholder="Vyplňte při uzavření"></label></div><label>Aktualizace / poznámka výboru<textarea id="faultEditNote" maxlength="2000" placeholder="Např. objednán servis, termín návštěvy, provedená oprava…"></textarea></label><label><input id="faultEditClose" type="checkbox" style="width:auto"> Uzavřít závadu jako vyřešenou</label><button type="submit">Uložit změny</button><div id="faultEditMessage" class="status" role="status"></div></form></div></div>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-card"><div class="modal-head"><h3 id="loginTitle">Přihlášení</h3><button class="close" id="closeLogin" type="button">×</button></div><form id="loginForm" class="form-grid"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Heslo<input id="password" type="password" autocomplete="current-password" required minlength="6"></label><div class="login-links"><button class="text-button" id="forgotPassword" type="button">Zapomenuté heslo?</button></div><button type="submit">Přihlásit</button><div id="loginStatus" class="status" role="status"></div></form></div></div>
 <div class="modal" id="resetRequestModal" role="dialog" aria-modal="true" aria-labelledby="resetRequestTitle"><div class="modal-card"><div class="modal-head"><h3 id="resetRequestTitle">Obnovit zapomenuté heslo</h3><button class="close" id="closeResetRequest" type="button">×</button></div><p class="muted">Na zadaný e-mail pošleme bezpečný odkaz pro nastavení nového hesla.</p><form id="resetRequestForm" class="form-grid"><label>E-mail<input id="resetEmail" type="email" autocomplete="email" required></label><button type="submit">Odeslat obnovovací odkaz</button><div id="resetRequestStatus" class="status" role="status"></div></form></div></div>
@@ -129,7 +171,7 @@ const SUPABASE_URL='https://clisgvftyicgpibumtuj.supabase.co';
 const SUPABASE_KEY='sb_publishable_SH0G6dcKpGnL3ny4bCWNbg_kj7rUJA0';
 const SESSION_KEY='svj-supabase-session';
 const PORTAL_URL='https://bohyczdev.github.io/SVJ-portal/';
-const APP_VERSION='6.7.4h1';
+const APP_VERSION='6.7.4h2';
 const el=id=>document.getElementById(id);
 let memoryStore={};
 let storageAvailable=true;
@@ -224,8 +266,9 @@ el('closeFaultEdit').addEventListener('click',()=>closeModal('faultEditModal'));
 el('faultEditModal').addEventListener('click',e=>{if(e.target===el('faultEditModal'))closeModal('faultEditModal')});
 
 
-el('darkToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');storageSet('svj-dark',String(document.body.classList.contains('dark')))});
-if(storageGet('svj-dark')==='true')document.body.classList.add('dark');
+function applyDarkMode(enabled){document.body.classList.toggle('dark',enabled);storageSet('svj-dark',String(enabled));el('darkToggle').textContent=enabled?'☀️ Světlý režim':'🌙 Tmavý režim';document.querySelector('meta[name=theme-color]').setAttribute('content',enabled?'#171a1d':'#6f7479')}
+el('darkToggle').addEventListener('click',()=>applyDarkMode(!document.body.classList.contains('dark')));
+applyDarkMode(storageGet('svj-dark')==='true');
 
 function createSnow(){const layer=el('snowLayer');if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<52;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=i%4===0?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(10+Math.random()*18)+'px';f.style.opacity=(.35+Math.random()*.55);f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f)}}
 createSnow();
